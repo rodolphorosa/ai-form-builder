@@ -15,7 +15,7 @@ export const formService = {
         return api.post<ApiResponse<Form>>("/forms/create_blank", request)
     },
 
-    create_from_json(request: {form: Form}): Promise<ApiResponse<Form>> {
+    createFromJson(request: {form: Form}): Promise<ApiResponse<Form>> {
         return api.post<ApiResponse<Form>>("/forms/create_from_json", request)
     },
 

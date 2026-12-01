@@ -117,7 +117,7 @@ export function FileDialog({ open, onOpenChange }: DialogProps) {
 
         try {
 
-            const response = await formService.create_from_json({"form": form})
+            const response = await formService.createFromJson({"form": form})
 
             const data = response.data
 

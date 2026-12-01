@@ -8,10 +8,7 @@ import { cn, parseUpdateDate } from "@/lib/utils"
 import { Link } from "@/i18n/navigation"
 import { FormDropdown } from "./dropdown-menus/form-options"
 import { ProjectDropdown } from "./dropdown-menus/project-options"
-import { CreateDialog } from "../dialogs/form"
 import { useRouter } from "@/i18n/navigation"
-import { FileDialog } from "../dialogs/json-upload"
-import { ImageDialog } from "../dialogs/image-upload"
 import { ProjectCreate } from "../dialogs/project"
 import { useAuth } from "@/contexts/auth-context"
 import { RenameForm } from "../dialogs/rename-form"
@@ -24,16 +21,8 @@ import AppContentWrapper from "../common/app-content-wrapper"
 import CreateBlankForm from "../forms/create-blank-form"
 import CreateWithAi from "../forms/create-with-ai"
 import CreateFromImage from "../forms/create-from-image"
+import CreateFromJson from "../forms/create-from-json"
 
-
-interface CreationOption {
-    key: string
-    icon: React.ComponentType
-    title: string
-    description: string
-    action?: () => void
-    href?: string
-}
 
 export const Workspace = () => {
     const router = useRouter()
@@ -68,10 +57,7 @@ export const Workspace = () => {
             router.replace("/login")
         }
     }, [isLoading, isAuthenticated, router])
-
-    const [createOpen, setCreateOpen] = useState<boolean>(false)
-    const [importOpen, setImportOpen] = useState<boolean>(false)
-    const [importImageOpen, setImportImageOpen] = useState<boolean>(false)
+    
     const [projectCreateOpen, setProjectCreateOpen] = useState<boolean>(false)
     const [renameFormOpen, setRenameFormOpen] = useState<boolean>(false)
     const [renameProjectOpen, setRenameProjectOpen] = useState<boolean>(false)
@@ -84,81 +70,12 @@ export const Workspace = () => {
     const i18nWorkspace = useTranslations("Workspace")
     const i18nCommon = useTranslations("Common")
 
-    const options: CreationOption[] = [
-        {
-            key: "ai",
-            icon: Astroid,
-            title: i18nWorkspace("create with ai"),
-            description: i18nWorkspace("create with ai / subtext"),
-            action: () => {},
-            href: "/forms/new"
-        },
-        {
-            key: "blank",
-            icon: File,
-            title: i18nWorkspace("blank"),
-            description: i18nWorkspace("blank / subtext"),
-            action: () => setCreateOpen(true)
-        },
-        {
-            key: "file",
-            icon: FileUp,
-            title: i18nWorkspace("file up"),
-            description: i18nWorkspace("file up / subtext"),
-            action: () => setImportOpen(true)
-        },
-        {
-            key: "image",
-            icon: ImageUp,
-            title: i18nWorkspace("image up"),
-            description: i18nWorkspace("image up / subtext"),
-            action: () => setImportImageOpen(true)
-        }
-    ]
-
     const common = useTranslations("Common")
 
     const countItems = (schema: FormSchema) => {
         return schema.sections.reduce((acc, cur) => {
             return acc + cur.items.length
         }, 0)
-    }
-
-    const onCreate = async (form: Partial<Form>) => {
-        try {
-            const createdForm = await createForm(form)
-            router.push(`/forms/${createdForm.id}`)
-        } catch(err) {
-            console.error(err)
-        }
-    }
-    
-    const renderOptionCard = (option: CreationOption) => {
-        const IconComponent = option.icon as React.ComponentType<{ className?: string }>
-
-        return (
-            <Link href={option.href ?? ""}>
-                <div 
-                    className="flex flex-row p-3 gap-4 border rounded-lg shadow-sm h-fit bg-card items-center h-fit w-[240px] cursor-pointer"
-                    onClick={(e) => {
-                        if (!option.href) {
-                            e.preventDefault()
-                            option.action?.()
-                        }
-                    }}
-                >
-                    <div className="p-4 rounded-sm border bg-muted">
-                        <IconComponent />
-                    </div>
-                    
-                    <div className="flex flex-col gap-2">
-                        <div className="text-sm font-medium">{option.title}</div>
-                        <div className="text-xs font-normal text-muted-foreground">{option.description}</div>
-                    </div>
-
-                </div>
-            </Link>
-        )
     }
 
     const renderItemThumbnail = (item: Item) => {
@@ -371,13 +288,9 @@ export const Workspace = () => {
                 <div className="flex flex-col gap-2">
                     <div className="text-sm font-medium">Criar novo formulário</div>
                     <div className="flex flex-wrap gap-4 items-start content-start">
-                        {/* {options.map(option => (
-                            <React.Fragment key={option.key}>
-                                {renderOptionCard(option)}
-                            </React.Fragment>
-                        ))} */}
                         <CreateWithAi />
                         <CreateBlankForm />
+                        <CreateFromJson />
                         <CreateFromImage />
                     </div>
                 </div>
@@ -433,9 +346,6 @@ export const Workspace = () => {
                         ))}
                     </div>
                 </div>
-                <CreateDialog onCreate={onCreate} open={createOpen} onOpenChange={setCreateOpen} />
-                <FileDialog open={importOpen} onOpenChange={setImportOpen}/>
-                <ImageDialog open={importImageOpen} onOpenChange={setImportImageOpen} />
                 <ProjectCreate 
                     open={projectCreateOpen} 
                     onOpenChange={setProjectCreateOpen} 
