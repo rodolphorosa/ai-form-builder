@@ -1,7 +1,7 @@
 import { projectService } from "@/api/project.service"
 import { UpdateProjectRequest } from "@/api/types"
 import { useWorkspace } from "@/contexts/workspace-context"
-import { Project } from "@/types/form"
+import { Project } from "@/features/forms/types/form"
 
 function useProjects() {
     const { refreshProjects, refreshForms } = useWorkspace()

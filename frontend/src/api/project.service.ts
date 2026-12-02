@@ -1,6 +1,6 @@
 import { ApiResponse, UpdateProjectRequest } from "./types"
 import { ApiClient } from "./client"
-import { Project } from "@/types/form"
+import { Project } from "@/features/forms/types/form"
 
 const api = new ApiClient()
 

@@ -3,8 +3,8 @@
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import useForms from "@/hooks/use-forms"
-import { Form } from "@/types/form"
+import useForms from "@/features/forms/hooks/use-forms"
+import { Form } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 

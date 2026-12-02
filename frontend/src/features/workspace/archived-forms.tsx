@@ -3,7 +3,7 @@
 import { useWorkspace } from "@/contexts/workspace-context"
 import DataTable from "../table/table"
 import { ColumnDef } from "@tanstack/react-table"
-import { Form } from "@/types/form"
+import { Form } from "@/features/forms/types/form"
 import { useLocale, useTranslations } from "next-intl"
 import { ArchiveX, Ellipsis, FileArchive, FileText, Trash } from "lucide-react"
 import { parseUpdateDate } from "@/lib/utils"
@@ -17,8 +17,8 @@ import {
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
 import { useEffect, useState } from "react"
-import { formService } from "@/api/form.service"
-import useForms from "@/hooks/use-forms"
+import { formService } from "@/features/forms/api/form.service"
+import useForms from "@/features/forms/hooks/use-forms"
 import { useRouter } from "@/i18n/navigation"
 
 function ArchivedForms () {

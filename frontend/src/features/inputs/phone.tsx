@@ -6,7 +6,7 @@ import { InputProps } from "@/types/inputs"
 import { InputGroup, InputGroupAddon } from "@/components/ui/input-group"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { countries } from "../registry"
-import { Option } from "@/types/form"
+import { Option } from "@/features/forms/types/form"
 
 import * as Flags from "country-flag-icons/react/3x2"
 import { Input } from "@/components/ui/input"

@@ -1,4 +1,4 @@
-import { FormSchema } from "./form"
+import { FormSchema } from "../features/forms/types/form"
 
 export type SuggestionStatus = "pending" | "applied" | "discarded" | "expired"
 export type MessageTypes = "text" | "thinking"

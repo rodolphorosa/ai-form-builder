@@ -3,7 +3,7 @@ import { InputProps } from "@/types/inputs"
 
 import { Label } from "@/components/ui/label"
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group"
-import { Option } from "@/types/form"
+import { Option } from "@/features/forms/types/form"
 import { EditableLabel } from "./common"
 import { OptionsEditor } from "../form/option-editor"
 

@@ -9,7 +9,7 @@ import {
     DialogHeader 
 } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import { Project } from "@/types/form"
+import { Project } from "@/features/forms/types/form"
 import { useState } from "react"
 
 export const RenameProject = ({ 

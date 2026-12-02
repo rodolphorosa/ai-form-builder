@@ -1,4 +1,4 @@
-import { Item, Option, Path } from "./form";
+import { Item, Option, Path } from "../features/forms/types/form";
 
 export interface InputProps {
     item: Item

@@ -1,4 +1,4 @@
-import { Option } from "./form"
+import { Option } from "../features/forms/types/form"
 
 export type Change =
     | {

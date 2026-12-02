@@ -4,7 +4,7 @@ import { FC } from "react"
 import { Checkbox } from "@/components/ui/checkbox"
 import { EditableLabel, EditableText } from "./common"
 
-import { Option } from "@/types/form"
+import { Option } from "@/features/forms/types/form"
 import { OptionsEditor } from "../form/option-editor"
 
 export const CheckboxInput: FC<InputProps> = ({ item, editable, onChange }) => {

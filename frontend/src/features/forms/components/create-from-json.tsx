@@ -1,16 +1,16 @@
 'use client'
 
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
-import { Form } from "@/types/form"
+import { Form } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import CreateFormTrigger from "./create-form-trigger"
 import CreateFormCard from "./create-form-card"
 import { FileUp } from "lucide-react"
 import FileDropzone from "./file-dropzone"
-import { FileAttachment } from "../dialogs/attachment"
+import { FileAttachment } from "../../dialogs/attachment"
 import { Button } from "@/components/ui/button"
-import { formService } from "@/api/form.service"
+import { formService } from "@/features/forms/api/form.service"
 import { useRouter } from "@/i18n/navigation"
 
 export default function CreateFromJson() {

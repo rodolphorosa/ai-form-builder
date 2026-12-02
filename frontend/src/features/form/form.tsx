@@ -1,7 +1,7 @@
 "use client"
 
 import { FC, useEffect, useRef } from "react"
-import { Form, FormSchema, Group, Item, Section, SectionItem } from "@/types/form"
+import { Form, FormSchema, Group, Item, Section, SectionItem } from "@/features/forms/types/form"
 import { ItemGroup } from "../inputs/group"
 import { itemStrategies } from "../registry"
 import { cn } from "@/lib/utils"

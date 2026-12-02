@@ -1,5 +1,5 @@
 import { Suggestion } from "../types/ai"
-import { Form, FormSchema, Item, Project, ProviderType, Section } from "../types/form"
+import { Form, FormSchema, Item, Project, ProviderType, Section } from "../features/forms/types/form"
 
 interface BaseRequest {
     prompt: string

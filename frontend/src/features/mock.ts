@@ -1,4 +1,4 @@
-import { FormSchema, Project } from "@/types/form";
+import { FormSchema, Project } from "@/features/forms/types/form";
 
 export const mockSchemas: FormSchema[] = [
    {

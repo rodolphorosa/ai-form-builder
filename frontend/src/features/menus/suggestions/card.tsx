@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle }
 import { propertyNames } from "../../registry";
 import { Button } from "@/components/ui/button";
 import { Suggestion, Change } from "@/types/ai";
-import { Option } from "@/types/form"
+import { Option } from "@/features/forms/types/form"
 import { isArray } from "lodash";
 
 interface SuggestionProps {

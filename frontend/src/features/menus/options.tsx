@@ -8,7 +8,7 @@ import { useSortable, isSortable } from '@dnd-kit/react/sortable'
 import { DragDropProvider } from "@dnd-kit/react"
 import { SuggestionCard } from "./suggestions/card"
 import { Suggestions } from "./suggestions/suggestions"
-import { Item, FormSchema, Option } from "@/types/form"
+import { Item, FormSchema, Option } from "@/features/forms/types/form"
 
 interface OptionsTabProps {
     item: Item | null

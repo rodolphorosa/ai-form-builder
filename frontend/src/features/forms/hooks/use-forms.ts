@@ -1,9 +1,9 @@
-import { formService } from "@/api/form.service"
+import { formService } from "@/features/forms/api/form.service"
 import { projectService } from "@/api/project.service"
 import { UpdateFormRequest } from "@/api/types"
 import { useWorkspace } from "@/contexts/workspace-context"
 import { downloadJson } from "@/features/form/utils"
-import { Form, Project } from "@/types/form"
+import { Form, Project } from "@/features/forms/types/form"
 
 function useForms() {
     const { refreshForms, refreshProjects, refreshArchivedForms } = useWorkspace()

@@ -5,9 +5,9 @@ import { Thinking } from "../../inputs/common"
 import { Progress } from "@/components/ui/progress"
 import { SuggestionCard } from "./card"
 import { Separator } from "@/components/ui/separator"
-import { formService } from "@/api/form.service"
+import { formService } from "@/features/forms/api/form.service"
 import { Suggestion } from "@/types/ai"
-import { Item, FormSchema } from "@/types/form"
+import { Item, FormSchema } from "@/features/forms/types/form"
 
 
 

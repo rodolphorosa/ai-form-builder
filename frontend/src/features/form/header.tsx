@@ -7,12 +7,12 @@ import { Archive, Copy, Download, EllipsisVertical, Eye, FileBraces, FolderInput
 import { useTheme } from "next-themes"
 import { useTranslations } from "next-intl";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuLabel, DropdownMenuPortal, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubContent, DropdownMenuSubTrigger, DropdownMenuTrigger } from "@/components/ui/dropdown-menu"
-import { Form, Project } from "@/types/form"
+import { Form, Project } from "@/features/forms/types/form"
 
 import { FaRegFilePdf } from "react-icons/fa";
 import { formatDistanceToNow } from "date-fns"
 import { ptBR } from "date-fns/locale"
-import useForms from "@/hooks/use-forms"
+import useForms from "@/features/forms/hooks/use-forms"
 
 interface HeaderProps {
     form: Form | null

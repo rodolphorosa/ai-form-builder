@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { ToggleGroup, ToggleGroupItem } from "@/components/ui/toggle-group";
 import React, { useState } from "react";
-import { Item, FormSchema } from "@/types/form";
+import { Item, FormSchema } from "@/features/forms/types/form";
 import { State } from "@/types/inputs";
 import { LogicRule, Condition, ConditionGroup } from "@/types/logic";
 

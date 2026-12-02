@@ -1,5 +1,5 @@
 import React from "react"
-import { InputType, Item } from "../types/form"
+import { InputType, Item } from "./forms/types/form"
 import PhoneInput from "./inputs/phone"
 import { CheckboxInput } from "./inputs/checkbox"
 import { DateInput } from "./inputs/date"

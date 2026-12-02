@@ -1,6 +1,6 @@
 import { useWorkspace } from "@/contexts/workspace-context"
 import { parseUpdateDate } from "@/lib/utils"
-import { Form } from "@/types/form"
+import { Form } from "@/features/forms/types/form"
 import { ColumnDef } from "@tanstack/react-table"
 import { FileText, FolderClosed, FolderOpen } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"

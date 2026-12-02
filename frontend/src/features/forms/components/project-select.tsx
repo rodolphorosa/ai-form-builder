@@ -2,7 +2,7 @@
 
 import { projectService } from "@/api/project.service"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
-import { Option, Project } from "@/types/form"
+import { Option, Project } from "@/features/forms/types/form"
 import { useEffect, useState } from "react"
 
 interface Props {

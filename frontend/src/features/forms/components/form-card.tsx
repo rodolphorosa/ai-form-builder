@@ -1,9 +1,9 @@
 import { Link } from "@/i18n/navigation"
 import { parseUpdateDate } from "@/lib/utils"
-import { Form, Project } from "@/types/form"
+import { Form, Project } from "@/features/forms/types/form"
 import { Fragment } from "react/jsx-runtime"
 import FormSectionThumbnail from "./form-section-thumbnail"
-import { FormDropdown } from "../workspace/dropdown-menus/form-options"
+import { FormDropdown } from "./form-dropdown"
 import { useLocale, useTranslations } from "next-intl"
 
 interface Props {

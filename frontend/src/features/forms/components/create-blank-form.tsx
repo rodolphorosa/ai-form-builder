@@ -11,7 +11,7 @@ import { Label } from "@/components/ui/label"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
 import ProjectSelect from "./project-select"
-import useForms from "@/hooks/use-forms"
+import useForms from "@/features/forms/hooks/use-forms"
 import { useRouter } from "@/i18n/navigation"
 import CreateFormTrigger from "./create-form-trigger"
 

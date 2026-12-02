@@ -1,5 +1,5 @@
 import { FC, useEffect, useState } from "react"
-import { FormSchema, Item } from "../../types/form"
+import { FormSchema, Item } from "../forms/types/form"
 import { Input } from "@/components/ui/input"
 import { Switch } from "@/components/ui/switch"
 import { Separator } from "@/components/ui/separator"

@@ -1,4 +1,4 @@
-import { Item } from "@/types/form"
+import { Item } from "@/features/forms/types/form"
 import { ChevronDown } from "lucide-react"
 
 interface Props {

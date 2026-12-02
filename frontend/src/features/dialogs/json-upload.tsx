@@ -7,11 +7,11 @@ import {
     DialogHeader,
     DialogTitle,
 } from "@/components/ui/dialog"
-import { Form } from "@/types/form"
+import { Form } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useRef, useState } from "react"
 import { FileAttachment } from "./attachment"
-import { formService } from "@/api/form.service"
+import { formService } from "@/features/forms/api/form.service"
 import { useRouter } from "@/i18n/navigation"
 
 interface DialogProps {

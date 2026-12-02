@@ -2,7 +2,7 @@ import { Input } from "@/components/ui/input";
 import { useEffect, useState } from "react";
 import { SuggestionCard } from "./suggestions/card";
 import { Suggestions } from "./suggestions/suggestions";
-import { Item, FormSchema } from "@/types/form";
+import { Item, FormSchema } from "@/features/forms/types/form";
 
 interface ValidationMenuProps {
     item: Item | null

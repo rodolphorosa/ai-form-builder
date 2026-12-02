@@ -1,7 +1,7 @@
 import React, {FC, useEffect, useRef, useState} from "react"
 import { LabelProps } from "@/types/inputs"
 import { Spinner } from "@/components/ui/spinner"
-import { Item } from "@/types/form"
+import { Item } from "@/features/forms/types/form"
 import { Input } from "@/components/ui/input"
 import { cn } from "@/lib/utils"
 import { Brain } from "lucide-react"

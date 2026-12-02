@@ -1,8 +1,8 @@
 "use client"
 
-import { formService } from "@/api/form.service";
+import { formService } from "@/features/forms/api/form.service";
 import { projectService } from "@/api/project.service";
-import { Form, Project } from "@/types/form";
+import { Form, Project } from "@/features/forms/types/form";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./auth-context";
 

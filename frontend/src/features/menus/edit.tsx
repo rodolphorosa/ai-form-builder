@@ -21,7 +21,7 @@ import { PropertiesTab } from "./props"
 import { AdvancedTab } from "./logic"
 import { ValidationMenu } from "./validation"
 import { OptionsTab } from "./options"
-import { FormSchema, Item, InputTypes } from "@/types/form"
+import { FormSchema, Item, InputTypes } from "@/features/forms/types/form"
 
 interface EditMenuProps {
     schema: FormSchema

@@ -1,4 +1,4 @@
-import { Item, Section } from "@/types/form"
+import { Item, Section } from "@/features/forms/types/form"
 
 export const slugify = (text: string) =>
     text

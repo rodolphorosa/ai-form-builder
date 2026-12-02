@@ -1,4 +1,4 @@
-import { Section } from "@/types/form"
+import { Section } from "@/features/forms/types/form"
 import FormItemThumbnail from "./form-item-thumbnail"
 import { cn } from "@/lib/utils"
 

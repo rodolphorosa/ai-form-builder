@@ -1,7 +1,7 @@
 "use client"
 
 import { cn } from "@/lib/utils"
-import { Form, Item, Path, Section } from "@/types/form"
+import { Form, Item, Path, Section } from "@/features/forms/types/form"
 import { useEffect, useRef, useState } from "react"
 import { ChevronDown, ChevronUp, Copy, GripVertical, Layers, Plus } from "lucide-react"
 import { Button } from "@/components/ui/button"

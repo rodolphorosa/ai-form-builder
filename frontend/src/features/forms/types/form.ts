@@ -1,4 +1,4 @@
-import { LogicRule } from "./logic"
+import { LogicRule } from "../../../types/logic"
 
 export const InputTypes = {
     TEXT: "text", 

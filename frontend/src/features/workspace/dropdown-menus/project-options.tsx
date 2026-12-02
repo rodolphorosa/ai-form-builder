@@ -3,7 +3,7 @@ import { Button } from "@/components/ui/button"
 import { EllipsisVertical, Pencil, FolderInput, FolderPlus, FolderSearch, FolderOpen, Download, FileBraces, Pin, Archive, Copy, Trash, PinOff } from "lucide-react"
 import { FaRegFilePdf } from "react-icons/fa"
 import { useTranslations } from "next-intl"
-import { Project } from "@/types/form"
+import { Project } from "@/features/forms/types/form"
 
 interface Props {
     project: Project

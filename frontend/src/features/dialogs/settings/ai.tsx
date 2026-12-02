@@ -2,7 +2,7 @@
 
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Separator } from "@/components/ui/separator"
-import { Option } from "@/types/form"
+import { Option } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 

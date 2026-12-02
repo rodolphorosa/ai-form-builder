@@ -3,7 +3,7 @@
 import { useState } from "react"
 
 import { useLocale, useTranslations } from "next-intl"
-import { Project } from "@/types/form"
+import { Project } from "@/features/forms/types/form"
 import { mockProjects } from "../mock"
 import { Archive, Ellipsis, EllipsisVertical, FolderClosed, FolderOpen, Pencil, Pin, PinOff, Plus, Search, Trash } from "lucide-react"
 import { Button } from "@/components/ui/button"

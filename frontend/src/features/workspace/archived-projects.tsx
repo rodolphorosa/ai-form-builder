@@ -1,7 +1,7 @@
 "use client"
 
 import { useWorkspace } from "@/contexts/workspace-context"
-import { Project } from "@/types/form"
+import { Project } from "@/features/forms/types/form"
 import { ColumnDef } from "@tanstack/react-table"
 import { useLocale, useTranslations } from "next-intl"
 import DataTable from "../table/table"

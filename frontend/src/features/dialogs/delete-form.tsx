@@ -1,6 +1,6 @@
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog"
-import { Form, Project } from "@/types/form"
+import { Form, Project } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 
 function DeleteForm ({ 

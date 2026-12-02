@@ -5,8 +5,8 @@ import { Button } from "@/components/ui/button"
 import { EllipsisVertical, Pencil, FolderInput, FolderPlus, FolderSearch, FolderOpen, Download, FileBraces, Pin, Archive, Copy, Trash, PinOff } from "lucide-react"
 import { FaRegFilePdf } from "react-icons/fa"
 import { useTranslations } from "next-intl"
-import { Form, FormUpdateAction, MoveAction, Project } from "@/types/form"
-import RenameForm from "@/features/forms/rename-form"
+import { Form, FormUpdateAction, MoveAction, Project } from "@/features/forms/types/form"
+import RenameForm from "@/features/forms/components/rename-form"
 import { useState } from "react"
 
 interface Props {
