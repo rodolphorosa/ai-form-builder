@@ -1,10 +1,10 @@
 'use client'
 
 import { useEffect, useState } from "react"
-import { FileAttachment } from "./file-attachment"
 import { Check } from "lucide-react"
 import { Thinking } from "../../inputs/common"
 import { useTranslations } from "next-intl"
+import FileAttachment from "./file-attachment"
 
 interface Props {
     image: File

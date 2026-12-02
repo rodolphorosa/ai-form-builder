@@ -15,12 +15,12 @@ import CreateFormCard from "./create-form-card"
 import { Check, CloudUpload, ImageUp } from "lucide-react"
 import { useTranslations } from "next-intl"
 import FileDropzone from "./file-dropzone"
-import { FileAttachment } from "./file-attachment"
 import FakeLoader from "./fake-loader"
 import { Form } from "@/features/forms/types/form"
 import { formService } from "@/features/forms/api/form.service"
 import { Button } from "@/components/ui/button"
 import { useRouter } from "@/i18n/navigation"
+import FileAttachment from "./file-attachment"
 
 type ImportState =
     | "idle"

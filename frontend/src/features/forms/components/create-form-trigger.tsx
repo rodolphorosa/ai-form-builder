@@ -17,7 +17,8 @@ type TriggerProps = BaseProps & (
 )
 
 const triggerStyles = `
-    flex 
+    flex    
+    flex-1
     flex-row 
     p-3 
     gap-4 
@@ -27,7 +28,6 @@ const triggerStyles = `
     bg-card 
     items-center 
     h-fit 
-    w-[240px] 
     cursor-pointer
     text-left
 `

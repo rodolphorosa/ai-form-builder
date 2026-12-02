@@ -2,8 +2,8 @@ import { InputProps } from "@/types/inputs"
 import { FC, useRef, useState } from "react"
 import { EditableLabel } from "./common"
 import { Button } from "@/components/ui/button"
-import { FileAttachment } from "../forms/components/file-attachment"
 import { formatFileSize } from "../dialogs/utils"
+import FileAttachment from "../forms/components/file-attachment"
 
 interface FileImporterProps {
     onImport: (file: File) => void

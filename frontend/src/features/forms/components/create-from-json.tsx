@@ -8,10 +8,10 @@ import CreateFormTrigger from "./create-form-trigger"
 import CreateFormCard from "./create-form-card"
 import { FileUp } from "lucide-react"
 import FileDropzone from "./file-dropzone"
-import { FileAttachment } from "./file-attachment"
 import { Button } from "@/components/ui/button"
 import { formService } from "@/features/forms/api/form.service"
 import { useRouter } from "@/i18n/navigation"
+import FileAttachment from "./file-attachment"
 
 export default function CreateFromJson() {
     const [open, setOpen] = useState(false)
