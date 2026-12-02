@@ -22,6 +22,7 @@ import CreateBlankForm from "../forms/create-blank-form"
 import CreateWithAi from "../forms/create-with-ai"
 import CreateFromImage from "../forms/create-from-image"
 import CreateFromJson from "../forms/create-from-json"
+import FormCard from "../forms/form-card"
 
 
 export const Workspace = () => {
@@ -78,41 +79,6 @@ export const Workspace = () => {
         }, 0)
     }
 
-    const renderItemThumbnail = (item: Item) => {
-        switch (item.type) {
-            case "text":
-                return <div className="p-1 w-full bg-muted rounded" />
-
-            case "textarea":
-                return <div className="p-2 w-full bg-muted rounded" />
-
-            case "checkbox":
-                return (
-                    <div className="flex gap-1">
-                        <div className="size-1.5 border rounded-[1px]" />
-                        <div className="flex-1 p-1 w-full bg-muted rounded" />
-                    </div>
-                )
-
-            case "radio":
-                return (
-                    <div className="flex gap-1">
-                        <div className="size-1.5 rounded-full border" />
-                        <div className="flex-1 p-1 w-1/2 bg-muted rounded" />
-                    </div>
-                )
-
-            case "select":
-                return (
-                    <div className="p-1 w-full bg-muted rounded flex justify-end items-center px-1">
-                        <ChevronDown className="h-1 w-1 shrink-0" />
-                    </div>
-                )
-            default:
-                return <div className="p-1 w-full bg-muted rounded" />
-        }
-    }
-
     const onMoveForm = (action: MoveAction) => {
         if (action.type == "create") {
             setProjectCreateOpen(true)
@@ -137,96 +103,6 @@ export const Workspace = () => {
             setProjectCreateOpen(false)
             setMoveAction(undefined)
         }
-    }
-
-    const onDuplicateForm = async (form: Form) => {
-        try {
-            await duplicateForm(form)
-        } catch(error) {
-            console.error(error)
-        }
-    }
-
-    const renderFormCard = (form: Form) => {
-        return (
-            <Link href={`/forms/${form.id}`}>
-                <div className="group border rounded-lg shadow-sm h-fit w-[240px]">
-                    <div className="h-[180px] bg-muted/60 p-2 flex justify-center overflow-hidden">
-                        <div 
-                            className="
-                                flex flex-col gap-1 
-                                bg-card border rounded-sm shadow-sm 
-                                w-full p-4 scale-[0.95] origin-top overflow-y-auto 
-                                transition-transform duration-300 group-hover:scale-100"
-                        >
-                            <div className="text-center text-[8px] font-semibold">
-                                {form.name}
-                            </div>
-                            <div className="flex flex-col gap-1">
-                                {form.schema.sections.map(section => (
-                                    <div key={section.id} className="space-y-2">
-                                        <div className="text-[8px] font-medium">
-                                            {section.label}
-                                        </div>
-
-                                        <div className="flex flex-col gap-1">
-                                            {section.items.map(item => (
-                                                <div 
-                                                    key={item.id} 
-                                                    className={cn(
-                                                        "space-y-1",
-                                                        item.type === "textarea" && " col-span-2"
-                                                    )}
-                                                >
-                                                    <div className="text-[6px] text-muted-foreground">
-                                                        {item.label}
-                                                    </div>
-                                                    {renderItemThumbnail(item)}
-                                                </div>
-                                            ))}
-                                        </div>
-                                    </div>
-                                ))}
-                            </div>
-                        </div>
-                    </div>
-                    <div 
-                        className="flex flex-col justify-between p-3 gap-4 rounded-b-lg bg-card cursor-pointer"
-                    >
-                        <div className="flex flex-row gap-4 justify-between">
-                            <div className="flex flex-col gap-1 min-w-0">
-                                <div className="text-sm font-medium leading-tight truncate">
-                                    {form.name}
-                                </div>
-
-                                <div className="text-xs font-medium text-muted-foreground truncate">
-                                    {projects.find(it => it.id === form.projectId)?.name ?? "Sem projeto"}
-                                </div>
-                                
-                                <div className="text-xs font-normal text-muted-foreground self-start truncate">
-                                    {common("edited")} {parseUpdateDate(form.updatedAt, locale)}
-                                </div>
-                            </div>
-                            <FormDropdown 
-                                form={form}
-                                projects={projects}
-                                onRename={(form) => {
-                                    setFormToRename(form)
-                                    setRenameFormOpen(true)
-                                }}
-                                onMove={(action) => onMoveForm(action)}
-                                onExport={(form, format) => exportForm(form, format)}
-                                onPin={(form) => pinForm(form)}
-                                onUnpin={(form) => unpinForm(form)}
-                                onArchive={(form) => archiveForm(form)}
-                                onDuplicate={(form) => onDuplicateForm(form)}
-                                onDelete={(form) => deleteForm(form)}
-                            />
-                        </div>
-                    </div>
-                </div>
-            </Link>
-        )
     }
 
     const renderProjectCard = (project: Project) => {
@@ -314,7 +190,7 @@ export const Workspace = () => {
                     <div className="flex flex-wrap gap-4 items-start content-start ">
                         {forms.slice(0, 4).map(form => (
                             <React.Fragment key={form.id}>
-                                {renderFormCard(form)}
+                                <FormCard form={form} projects={projects} />
                             </React.Fragment>
                         ))}
                     </div>
