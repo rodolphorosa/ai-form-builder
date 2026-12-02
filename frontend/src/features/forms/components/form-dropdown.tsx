@@ -8,6 +8,7 @@ import { useTranslations } from "next-intl"
 import { Form, FormUpdateAction, MoveAction, Project } from "@/features/forms/types/form"
 import RenameForm from "@/features/forms/components/rename-form"
 import { useState } from "react"
+import CreateProject from "@/features/projects/components/create-project"
 
 interface Props {
     form: Form,
@@ -38,10 +39,12 @@ export const FormDropdown = ({
     const formsi18n = useTranslations("Forms")
 
     const [renameOpen, setRenameOpen] = useState(false)
-    const [moveOpen, setMoveOpen] = useState(false)
+    const [createProjectOpen, setCreateProjectOpen] = useState(false)
 
     return (
-        <>
+        <div
+            onClick={(e) => e.stopPropagation()}
+        >
             <DropdownMenu>
                 <DropdownMenuTrigger render={(
                     <Button 
@@ -57,7 +60,7 @@ export const FormDropdown = ({
                     <DropdownMenuGroup>
                         <DropdownMenuItem
                             onClick={(e) => {
-                                e.preventDefault()
+                                // e.preventDefault()
                                 // onRename(form)
                                 setRenameOpen(true)
                             }}
@@ -80,8 +83,9 @@ export const FormDropdown = ({
                                 <DropdownMenuSubContent>
                                     <DropdownMenuItem
                                         onClick={(e) => {
-                                            e.preventDefault()
-                                            onMove({ type: "create", form: form })
+                                            // e.preventDefault()
+                                            // onMove({ type: "create", form: form })
+                                            setCreateProjectOpen(true)
                                         }}
                                     >
                                         <FolderPlus className="h-4 w-4 shrink-0" />
@@ -229,7 +233,8 @@ export const FormDropdown = ({
             </DropdownMenu>
 
             <RenameForm form={form} open={renameOpen} onOpenChange={setRenameOpen} />
-        
-        </>
+
+            <CreateProject open={createProjectOpen} onOpenChange={setCreateProjectOpen} />
+        </div>
     )
 }

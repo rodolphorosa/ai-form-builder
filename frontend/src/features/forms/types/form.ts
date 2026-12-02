@@ -65,13 +65,6 @@ export interface Item extends ComponentBase {
     logicRules?: LogicRule[]
 }
 
-export interface Group extends ComponentBase {
-    type: "group"
-    items: Item[]
-}
-
-export type SectionItem = Item | Group
-
 export interface Section {
     id: string
     name: string

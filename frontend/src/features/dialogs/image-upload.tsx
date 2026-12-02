@@ -10,7 +10,7 @@ import { useTranslations } from "next-intl"
 import { formService } from "@/features/forms/api/form.service"
 import { useRouter } from "@/i18n/navigation"
 import { formatFileSize } from "./utils"
-import { FileAttachment } from "./attachment"
+import { FileAttachment } from "../forms/components/file-attachment"
 
 interface DialogProps {
     open: boolean

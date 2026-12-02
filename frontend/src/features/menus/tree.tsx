@@ -1,5 +1,5 @@
 import React, { FC, useState } from "react"
-import { FormSchema, Item, Section, SectionItem } from "../forms/types/form"
+import { FormSchema, Item, Section } from "../forms/types/form"
 import { Button } from "@/components/ui/button"
 import { ChevronRight, CircleUser, Folder, Folders, LogOut, Settings, TableOfContents, User } from "lucide-react"
 import {

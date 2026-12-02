@@ -1,7 +1,7 @@
 import { Attachment, AttachmentAction, AttachmentActions, AttachmentContent, AttachmentDescription, AttachmentMedia, AttachmentTitle } from "@/components/ui/attachment"
 import { FileBraces, X } from "lucide-react"
 import { FaRegFilePdf } from "react-icons/fa"
-import { formatFileSize } from "./utils"
+import { formatFileSize } from "../../dialogs/utils"
 
 interface AttachmentProps {
     file: File

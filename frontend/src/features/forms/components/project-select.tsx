@@ -1,6 +1,6 @@
 'use client'
 
-import { projectService } from "@/api/project.service"
+import { projectService } from "@/features/projects/api/project.service"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { Option, Project } from "@/features/forms/types/form"
 import { useEffect, useState } from "react"

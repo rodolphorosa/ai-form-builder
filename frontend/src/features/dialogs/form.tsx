@@ -20,7 +20,7 @@ import { useEffect, useRef, useState } from "react"
 import { Thinking } from "../inputs/common"
 import { formService } from "@/features/forms/api/form.service"
 import { Form, FormSchema, Option, Project } from "@/features/forms/types/form"
-import { projectService } from "@/api/project.service"
+import { projectService } from "@/features/projects/api/project.service"
 import { Select, SelectContent, SelectGroup, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { useTranslations } from "next-intl"
 

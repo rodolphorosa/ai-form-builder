@@ -16,9 +16,9 @@ import {
     DropdownMenuTrigger 
 } from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { projectService } from "@/api/project.service"
+import { projectService } from "@/features/projects/api/project.service"
 import { useEffect, useState } from "react"
-import useProjects from "@/hooks/use-projects"
+import useProjects from "@/features/projects/hooks/use-projects"
 
 function ArchivedProjects () {
     const locale = useLocale()

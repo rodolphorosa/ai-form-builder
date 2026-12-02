@@ -1,5 +1,5 @@
-import { ApiResponse, UpdateProjectRequest } from "./types"
-import { ApiClient } from "./client"
+import { ApiResponse, UpdateProjectRequest } from "../../../api/types"
+import { ApiClient } from "../../../api/client"
 import { Project } from "@/features/forms/types/form"
 
 const api = new ApiClient()

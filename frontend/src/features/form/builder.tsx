@@ -9,7 +9,7 @@ import { FormHistory } from "@/types/builder"
 
 import { useParams } from "next/navigation"
 import { formService } from "@/features/forms/api/form.service"
-import { projectService } from "@/api/project.service"
+import { projectService } from "@/features/projects/api/project.service"
 
 import {set, isEqual} from "lodash"
 import cloneDeep from "lodash/cloneDeep"

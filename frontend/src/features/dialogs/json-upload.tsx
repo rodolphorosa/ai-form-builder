@@ -10,7 +10,7 @@ import {
 import { Form } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useRef, useState } from "react"
-import { FileAttachment } from "./attachment"
+import { FileAttachment } from "../forms/components/file-attachment"
 import { formService } from "@/features/forms/api/form.service"
 import { useRouter } from "@/i18n/navigation"
 

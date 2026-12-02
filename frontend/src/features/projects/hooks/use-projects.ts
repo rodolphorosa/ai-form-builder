@@ -1,4 +1,4 @@
-import { projectService } from "@/api/project.service"
+import { projectService } from "@/features/projects/api/project.service"
 import { UpdateProjectRequest } from "@/api/types"
 import { useWorkspace } from "@/contexts/workspace-context"
 import { Project } from "@/features/forms/types/form"

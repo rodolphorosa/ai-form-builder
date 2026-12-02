@@ -1,5 +1,5 @@
 import { formService } from "@/features/forms/api/form.service"
-import { projectService } from "@/api/project.service"
+import { projectService } from "@/features/projects/api/project.service"
 import { UpdateFormRequest } from "@/api/types"
 import { useWorkspace } from "@/contexts/workspace-context"
 import { downloadJson } from "@/features/form/utils"
