@@ -1,7 +1,7 @@
 'use client'
 
 import { DashboardCardsWrapper } from "@/features/common/dashboard-cards-wrapper"
-import FormCard from "@/features/forms/components/form-card"
+import { FormCard } from "@/features/forms/components/form-card"
 import useForms from "@/features/forms/hooks/use-forms"
 import { useProjects } from "@/features/projects/hooks/use-projects"
 import { useTranslations } from "next-intl"
@@ -64,9 +64,11 @@ export function RecentForms() {
             
             <DashboardCardsWrapper>
                 {forms.slice(0, 4).map(form => (
-                    <Fragment key={form.id}>
-                        <FormCard form={form} projects={projects} />
-                    </Fragment>
+                    <FormCard 
+                        key={form.id} 
+                        form={form} 
+                        projects={projects} 
+                    />
                 ))}
             </DashboardCardsWrapper>
         </div>

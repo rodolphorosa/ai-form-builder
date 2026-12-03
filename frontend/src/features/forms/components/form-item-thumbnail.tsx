@@ -5,7 +5,7 @@ interface Props {
     item: Item
 }
 
-export default function FormItemThumbnail({ item }: Props) {
+export function FormItemThumbnail({ item }: Props) {
     switch (item.type) {
         case "text":
             return <div className="p-1 w-full bg-muted rounded" />

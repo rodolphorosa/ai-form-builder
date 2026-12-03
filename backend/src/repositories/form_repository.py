@@ -81,6 +81,7 @@ class FormRepository:
             .where(Project.user_id == user_id)
             .where(Form.is_archived == False)
             .where(Form.is_deleted == False)
+            .order_by(Form.updated_at.desc())
         )
 
         result = self.db.execute(stmt)

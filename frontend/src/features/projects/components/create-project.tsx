@@ -1,3 +1,5 @@
+'use client'
+
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Field, FieldGroup } from "@/components/ui/field"
@@ -7,6 +9,7 @@ import { Project } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
 import { projectService } from "../api/project.service"
+import { useCreateProject } from "../hooks/use-create-project"
 
 interface Props {
     open: boolean
@@ -27,20 +30,17 @@ export default function CreateProject({
     const i18nForms = useTranslations("Forms")
     const i18nCommon = useTranslations("Common")
 
-    async function createProject() {
-        if (!name.trim()) return 
+    const { mutate: createProject } = useCreateProject()
 
-        let project: Project
-
-        try {
-            const response = await projectService.create(name, description)
-            project = response.data
-        } catch (error) {
-            onError?.(error)
-            return
-        }
-
-        await onCreate?.(project)
+    function handleCreate(name: string, description: string | null) {
+        createProject({ name, description }, {
+            onSuccess: (response) => {
+                const project = response.data
+                onCreate?.(project)
+                onOpenChange(false)
+            },
+            onError: (error) => onError?.(error)
+        })
     }
 
     return (
@@ -75,7 +75,9 @@ export default function CreateProject({
                             key="project-description"
                             type="text"
                             value={description}
-                            onChange={(e) => setDescription(e.target.value ?? "")}
+                            onChange={(e) => {
+                                setDescription(e.target.value ?? "")
+                            }}
                         />
                     </Field>
                 </FieldGroup>
@@ -89,7 +91,7 @@ export default function CreateProject({
 
                     <Button 
                         variant="outline"
-                        onClick={createProject}
+                        onClick={() => handleCreate(name, description)}
                         disabled={!name || name.trim().length == 0}
                     >
                         {i18nCommon("save")}

@@ -13,13 +13,13 @@ import CreateProject from "@/features/projects/components/create-project"
 interface Props {
     form: Form,
     projects: Project[]
-    onMove: (action: MoveAction) => void
-    onExport: (form: Form, format: "pdf" | "json") => void
-    onPin: (form: Form) => void
-    onUnpin: (form: Form) => void
-    onArchive: (form: Form) => void
-    onDuplicate: (form: Form) => void
-    onDelete: (form: Form) => void
+    onMove: (project: Project) => void
+    onExport: (format: "pdf" | "json") => void
+    onPin: () => void
+    onUnpin: () => void
+    onArchive: () => void
+    onDuplicate: () => void
+    onDelete: () => void
     className?: string
 }
 
@@ -35,8 +35,8 @@ export const FormDropdown = ({
     onDelete,
     className
 }: Props) => {
-    const common = useTranslations("Common")
-    const formsi18n = useTranslations("Forms")
+    const i18nCommon = useTranslations("Common")
+    const i18nForms = useTranslations("Forms")
 
     const [renameOpen, setRenameOpen] = useState(false)
     const [createProjectOpen, setCreateProjectOpen] = useState(false)
@@ -60,14 +60,12 @@ export const FormDropdown = ({
                     <DropdownMenuGroup>
                         <DropdownMenuItem
                             onClick={(e) => {
-                                // e.preventDefault()
-                                // onRename(form)
                                 setRenameOpen(true)
                             }}
                         >
                             <Pencil className="h-4 w-4" />
                             <div className="text-sm font-medium truncate">
-                                {common("rename")}
+                                {i18nCommon("rename")}
                             </div>
                         </DropdownMenuItem>
                     </DropdownMenuGroup>
@@ -76,21 +74,19 @@ export const FormDropdown = ({
                             <DropdownMenuSubTrigger>
                                 <FolderInput />
                                 <div className="text-sm font-medium truncate">
-                                    {formsi18n("move to project")}
+                                    {i18nForms("move to project")}
                                 </div>
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
                                 <DropdownMenuSubContent>
                                     <DropdownMenuItem
                                         onClick={(e) => {
-                                            // e.preventDefault()
-                                            // onMove({ type: "create", form: form })
                                             setCreateProjectOpen(true)
                                         }}
                                     >
                                         <FolderPlus className="h-4 w-4 shrink-0" />
                                         <div className="text-sm font-medium truncate">
-                                            {formsi18n("new project")}
+                                            {i18nForms("new project")}
                                         </div>
                                     </DropdownMenuItem>
                                     {projects && projects.length > 0 && (
@@ -99,40 +95,53 @@ export const FormDropdown = ({
                                             <DropdownMenuItem
                                                 onClick={(e) => {
                                                     e.preventDefault()
-                                                    onMove({ type: "search", form: form })
                                                 }}
                                             >
                                                 <FolderSearch className="h-4 w-4 shrink-0" />
                                                 <div className="text-sm font-medium truncate">
-                                                    {formsi18n("search projects")}
+                                                    {i18nForms("search projects")}
                                                 </div>
                                             </DropdownMenuItem>
                                             <DropdownMenuSeparator />
                                             <DropdownMenuLabel>
-                                                {common("recent")}
+                                                {i18nCommon("recent")}
                                             </DropdownMenuLabel>
                                         </>
                                     )}
-                                    {projects?.filter(project => project.id !== form.projectId ).slice(0, 3).map(project => {
-                                        return (
-                                            <DropdownMenuItem 
-                                                key={project.id}
-                                                onClick={(e) => {
-                                                    e.preventDefault()
-                                                    onMove({ 
-                                                        type: "project", 
-                                                        form: form, 
-                                                        project: project 
-                                                    })
-                                                }}
-                                            >
-                                                <FolderOpen className="h-4 w-4 shrink-0" />
-                                                <div className="text-sm font-medium truncate">
-                                                    {project.name}
-                                                </div>
-                                            </DropdownMenuItem>
+                                    {projects?.
+                                        filter(
+                                            project => 
+                                                project.id !== form.projectId
                                         )
-                                    })}
+                                        .slice(0, 3)
+                                        .map(project => {
+                                            return (
+                                                <DropdownMenuItem 
+                                                    key={project.id}
+                                                    onClick={
+                                                        (e) => onMove(project)
+                                                    }
+                                                >
+                                                    <FolderOpen 
+                                                        className="
+                                                            h-4 
+                                                            w-4 
+                                                            shrink-0
+                                                        "
+                                                    />
+                                                    <div 
+                                                        className="
+                                                            text-sm 
+                                                            font-medium 
+                                                            truncate
+                                                        "
+                                                    >
+                                                        {project.name}
+                                                    </div>
+                                                </DropdownMenuItem>
+                                            )
+                                        })
+                                    }
                                 </DropdownMenuSubContent>
                             </DropdownMenuPortal>
                         </DropdownMenuSub>
@@ -143,7 +152,7 @@ export const FormDropdown = ({
                             <DropdownMenuSubTrigger>
                                 <Download className="h-4 w-4 shrink-0" />
                                 <div className="text-sm font-medium truncate">
-                                    {common("export")}
+                                    {i18nCommon("export")}
                                 </div>
                             </DropdownMenuSubTrigger>
                             <DropdownMenuPortal>
@@ -151,7 +160,7 @@ export const FormDropdown = ({
                                     <DropdownMenuItem
                                         onClick={(e) => {
                                             e.preventDefault()
-                                            onExport(form, "pdf")
+                                            onExport("pdf")
                                         }}
                                     >
                                         <FaRegFilePdf className="h-4 w-4 shrink-0" />
@@ -162,7 +171,7 @@ export const FormDropdown = ({
                                     <DropdownMenuItem
                                         onClick={(e) => {
                                             e.preventDefault()
-                                            onExport(form, "json")
+                                            onExport("json")
                                         }}
                                     >
                                         <FileBraces className="h-4 w-4 shrink-0" />
@@ -178,7 +187,7 @@ export const FormDropdown = ({
                         <DropdownMenuItem
                             onClick={(e) => {
                                 e.preventDefault()
-                                form?.pinned ? onUnpin(form) : onPin(form)
+                                form?.pinned ? onUnpin() : onPin()
                             }}
                         >
                             {form?.pinned && (
@@ -188,29 +197,29 @@ export const FormDropdown = ({
                                 <Pin />
                             )}
                             <div className="text-sm font-medium truncate">
-                                {form?.pinned ? common("unpin") : common("pin")}
+                                {form?.pinned ? i18nCommon("unpin") : i18nCommon("pin")}
                             </div>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             onClick={(e) => {
                                 e.preventDefault()
-                                onArchive(form)
+                                onArchive()
                             }}
                         >
                             <Archive />
                             <div className="text-sm font-medium truncate">
-                                {common("archive")}
+                                {i18nCommon("archive")}
                             </div>
                         </DropdownMenuItem>
                         <DropdownMenuItem
                             onClick={(e) => {
                                 e.preventDefault()
-                                onDuplicate(form)
+                                onDuplicate()
                             }}
                         >
                             <Copy className="h-4 w-4 shrink-0" />
                             <div className="text-sm font-medium truncate">
-                                {common("duplicate")}
+                                {i18nCommon("duplicate")}
                             </div>
                         </DropdownMenuItem>
                     </DropdownMenuGroup>
@@ -220,12 +229,12 @@ export const FormDropdown = ({
                             variant="destructive"
                             onClick={(e) => {
                                 e.preventDefault()
-                                onDelete(form)
+                                onDelete()
                             }}
                         >
                             <Trash />
                             <div className="text-sm font-medium truncate">
-                                {common("delete")}
+                                {i18nCommon("delete")}
                             </div>
                         </DropdownMenuItem>
                     </DropdownMenuGroup>
@@ -234,7 +243,11 @@ export const FormDropdown = ({
 
             <RenameForm form={form} open={renameOpen} onOpenChange={setRenameOpen} />
 
-            <CreateProject open={createProjectOpen} onOpenChange={setCreateProjectOpen} />
+            <CreateProject 
+                open={createProjectOpen} 
+                onOpenChange={setCreateProjectOpen} 
+                onCreate={(project) => onMove(project)}
+            />
         </div>
     )
 }

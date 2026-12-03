@@ -3,10 +3,12 @@
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader } from "@/components/ui/dialog"
 import { Input } from "@/components/ui/input"
-import useForms from "@/features/forms/hooks/use-forms-v1"
 import { Form } from "@/features/forms/types/form"
 import { useTranslations } from "next-intl"
 import { useState } from "react"
+import { useUpdateForm } from "../hooks/use-update-form"
+import { UpdateFormRequest } from "@/api/types"
+import { toast } from "sonner"
 
 interface Props {
     form: Form
@@ -19,7 +21,17 @@ export default function RenameForm({ form, open, onOpenChange }: Props) {
 
     const [name, setName] = useState<string>(form.name)
 
-    const { renameForm } = useForms()
+    const { mutate: renameForm } = useUpdateForm()
+
+    function handleRename(payload: UpdateFormRequest) {
+        renameForm({ id: form.id, payload }, {
+            onSuccess: () => {
+                toast.success("Formulário renomeado com sucesso")
+                onOpenChange(false)
+            },
+            onError: () => toast("Não foi possível renomear o formulário.")
+        })
+    }
 
     return (
         <Dialog open={open} onOpenChange={onOpenChange}>
@@ -46,8 +58,7 @@ export default function RenameForm({ form, open, onOpenChange }: Props) {
                     <Button
                         variant="outline"
                         onClick={(e) => {
-                            renameForm(form, name)
-                            onOpenChange(false)
+                            handleRename({ "name": name })
                         }}
                     >
                         Save

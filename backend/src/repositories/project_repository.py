@@ -71,6 +71,7 @@ class ProjectRepository:
             .where(Project.is_archived == False)
             .where(Project.is_deleted == False)
             .group_by(Project.id)
+            .order_by(Project.updated_at.desc())
         )
 
         result = self.db.execute(stmt)
@@ -92,6 +93,7 @@ class ProjectRepository:
             .where(Project.user_id == user_id)
             .where(Project.is_archived == True)
             .group_by(Project.id)
+            .order_by(Project.updated_at.desc())
         )
 
         result = self.db.execute(stmt)

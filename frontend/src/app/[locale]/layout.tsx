@@ -10,6 +10,8 @@ import {getMessages} from 'next-intl/server';
 import { AuthProvider } from "@/contexts/auth-context";
 import QueryProvider from "@/providers/query-provider";
 
+import { Toaster } from "@/components/ui/sonner"
+
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
 const geistSans = Geist({
@@ -59,6 +61,7 @@ export default async function LocaleLayout({
               </NextIntlClientProvider>
             </ThemeProvider>
           </AuthProvider>
+          <Toaster />
         </QueryProvider>
       </body>
     </html>

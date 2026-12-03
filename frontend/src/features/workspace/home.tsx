@@ -22,7 +22,7 @@ import CreateBlankForm from "../forms/components/create-blank-form"
 import CreateWithAi from "../forms/components/create-with-ai"
 import CreateFromImage from "../forms/components/create-from-image"
 import CreateFromJson from "../forms/components/create-from-json"
-import FormCard from "../forms/components/form-card"
+import { FormCard } from "../forms/components/form-card"
 
 
 export const Workspace = () => {

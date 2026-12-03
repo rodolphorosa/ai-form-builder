@@ -1,12 +1,12 @@
 import { Section } from "@/features/forms/types/form"
-import FormItemThumbnail from "./form-item-thumbnail"
+import { FormItemThumbnail } from "./form-item-thumbnail"
 import { cn } from "@/lib/utils"
 
 interface Props {
     section: Section
 }
 
-export default function FormSectionThumbnail({ section }: Props) {
+export function FormSectionThumbnail({ section }: Props) {
     return (
         <div className="space-y-2">
             <div className="text-[8px] font-medium">

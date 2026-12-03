@@ -1,19 +1,32 @@
+'use client'
+
 import { Link } from "@/i18n/navigation"
 import { parseUpdateDate } from "@/lib/utils"
 import { Form, Project } from "@/features/forms/types/form"
-import { Fragment } from "react/jsx-runtime"
-import FormSectionThumbnail from "./form-section-thumbnail"
+import { FormSectionThumbnail } from "./form-section-thumbnail"
 import { FormDropdown } from "./form-dropdown"
 import { useLocale, useTranslations } from "next-intl"
+import { useUpdateForm } from "../hooks/use-update-form"
+import { UpdateFormRequest } from "@/api/types"
+import { toast } from "sonner"
 
 interface Props {
     form: Form
     projects?: Project[]
 }
 
-export default function FormCard({ form, projects }: Props) {
+export function FormCard({ form, projects }: Props) {
     const locale = useLocale()
     const i18nCommon = useTranslations("Common")
+
+    const { mutate: updateForm } = useUpdateForm()
+
+    function handleUpdate(payload: UpdateFormRequest) {
+        updateForm({ id: form.id, payload }, {
+            onSuccess: () => toast.success("Formulário atualizado com sucesso!"),
+            onError: () => toast.error("Não foi possível atualizar o formulário.")
+        })
+    }
 
     return (
         <Link href={`/forms/${form.id}`}>
@@ -66,9 +79,10 @@ export default function FormCard({ form, projects }: Props) {
                         
                         <div className="flex flex-col gap-1">
                             {form.schema.sections.map(section => (
-                                <Fragment key={section.id}>
-                                    <FormSectionThumbnail section={section} />
-                                </Fragment>
+                                <FormSectionThumbnail 
+                                    key={section.id} 
+                                    section={section} 
+                                />
                             ))}
                         </div>
                     </div>
@@ -142,17 +156,20 @@ export default function FormCard({ form, projects }: Props) {
                         <FormDropdown 
                             form={form}
                             projects={projects ?? []}
-                            onMove={(action) => {}}
-                            onExport={(form, format) => {}}
-                            onPin={(form) => {}}
-                            onUnpin={(form) => {}}
-                            onArchive={(form) => {}}
-                            onDuplicate={(form) => {}}
-                            onDelete={(form) => {}}
+                            onMove={
+                                (project) => {
+                                    handleUpdate({ "projectId": project.id })
+                                }
+                            }
+                            onExport={(format) => {}}
+                            onPin={() => handleUpdate({ "pinned": true })}
+                            onUnpin={() => handleUpdate({ "pinned": false })}
+                            onArchive={() => handleUpdate({ "archived": true })}
+                            onDuplicate={() => {}}
+                            onDelete={() => handleUpdate({ "deleted": true })}
                         />
                     </div>
                 </div>
-
             </div>
         </Link>
     )
