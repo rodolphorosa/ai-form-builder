@@ -14,7 +14,7 @@ import { ColumnDef } from "@tanstack/react-table"
 import DataTable from "../table/table"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "@/components/ui/input-group"
 import { parseUpdateDate } from "@/lib/utils"
-import AppContentWrapper from "../common/app-content-wrapper"
+import { AppContentWrapper } from "../common/app-content-wrapper"
 
 export function Projects () {
     const i18nCommon = useTranslations("Common")

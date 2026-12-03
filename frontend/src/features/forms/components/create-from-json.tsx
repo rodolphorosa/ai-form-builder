@@ -13,7 +13,7 @@ import { formService } from "@/features/forms/api/form.service"
 import { useRouter } from "@/i18n/navigation"
 import FileAttachment from "./file-attachment"
 
-export default function CreateFromJson() {
+export function CreateFromJson() {
     const [open, setOpen] = useState(false)
 
     const [file, setFile] = useState<File | null>(null)

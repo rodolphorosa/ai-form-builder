@@ -4,11 +4,12 @@ import { Link } from "@/i18n/navigation"
 import { parseUpdateDate } from "@/lib/utils"
 import { Form, Project } from "@/features/forms/types/form"
 import { FormSectionThumbnail } from "./form-section-thumbnail"
-import { FormDropdown } from "./form-dropdown"
+import { FormDropdown } from "./form-dropdown-menu"
 import { useLocale, useTranslations } from "next-intl"
 import { useUpdateForm } from "../hooks/use-update-form"
 import { UpdateFormRequest } from "@/api/types"
 import { toast } from "sonner"
+import { useDuplicateForm } from "../hooks/use-duplicate-form"
 
 interface Props {
     form: Form
@@ -21,10 +22,19 @@ export function FormCard({ form, projects }: Props) {
 
     const { mutate: updateForm } = useUpdateForm()
 
+    const { mutate: duplicateForm } = useDuplicateForm()
+
     function handleUpdate(payload: UpdateFormRequest) {
         updateForm({ id: form.id, payload }, {
             onSuccess: () => toast.success("Formulário atualizado com sucesso!"),
             onError: () => toast.error("Não foi possível atualizar o formulário.")
+        })
+    }
+
+    function handleDuplicate() {
+        duplicateForm({ id: form.id }, {
+            onSuccess: () => toast.success("Formulário duplicado com sucesso!"),
+            onError: () => toast.error("Não foi possível duplicar o formulário.")
         })
     }
 
@@ -165,7 +175,7 @@ export function FormCard({ form, projects }: Props) {
                             onPin={() => handleUpdate({ "pinned": true })}
                             onUnpin={() => handleUpdate({ "pinned": false })}
                             onArchive={() => handleUpdate({ "archived": true })}
-                            onDuplicate={() => {}}
+                            onDuplicate={handleDuplicate}
                             onDelete={() => handleUpdate({ "deleted": true })}
                         />
                     </div>

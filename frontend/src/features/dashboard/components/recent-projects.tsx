@@ -5,7 +5,6 @@ import { ProjectCard } from "@/features/projects/components/project-card"
 import { useProjects } from "@/features/projects/hooks/use-projects"
 import { Link } from "@/i18n/navigation"
 import { useTranslations } from "next-intl"
-import { Fragment } from "react/jsx-runtime"
 
 export function RecentProjects() {
     const { data: response, isPending, isError, error } = useProjects()

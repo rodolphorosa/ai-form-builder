@@ -18,7 +18,7 @@ interface Props {
     onError?: (error: unknown) => void 
 }
 
-export default function CreateProject({
+export function CreateProject({
     open,
     onOpenChange,
     onCreate,

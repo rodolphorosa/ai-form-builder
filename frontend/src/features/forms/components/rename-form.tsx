@@ -16,7 +16,7 @@ interface Props {
     onOpenChange: (open: boolean) => void
 }
 
-export default function RenameForm({ form, open, onOpenChange }: Props) {
+export function RenameForm({ form, open, onOpenChange }: Props) {
     const i18nCommon = useTranslations("Common")
 
     const [name, setName] = useState<string>(form.name)

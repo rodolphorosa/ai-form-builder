@@ -1,7 +1,10 @@
 import { Project } from "@/features/forms/types/form";
-import { ProjectDropdown } from "@/features/workspace/dropdown-menus/project-options";
+import { ProjectDropdown } from "@/features/projects/components/project-dropdown-menu";
 import { parseUpdateDate } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
+import { useUpdateProject } from "../hooks/use-update-project";
+import { UpdateProjectRequest } from "@/api/types";
+import { toast } from "sonner";
 
 interface Props {
     project: Project
@@ -12,6 +15,15 @@ export function ProjectCard({ project }: Props) {
 
     const i18nCommon = useTranslations("Common")
     const locale = useLocale()
+
+    const { mutate: updateProject } = useUpdateProject()
+
+    function handleUpdate(payload: UpdateProjectRequest) {
+        updateProject({ id: project.id, payload }, {
+            onSuccess: () => toast.success("Projeto atualizado com sucesso!"),
+            onError: () => toast.error("Não foi possível atualizar o projeto.")
+        })
+    }
 
     return (
         <div 
@@ -61,11 +73,10 @@ export function ProjectCard({ project }: Props) {
                 </div>
                 <ProjectDropdown 
                     project={project}
-                    onRename={(project) => {}}
-                    onPin={(project) => {}}
-                    onUnpin={(project) => {}}
-                    onArchive={(project) => {}}
-                    onDelete={(project) => {}}
+                    onPin={() => handleUpdate({ "pinned": true })}
+                    onUnpin={() => handleUpdate({ "pinned": false })}
+                    onArchive={() => handleUpdate({ "archived": true })}
+                    onDelete={() => handleUpdate({ "deleted": true })}
                 />
             </div>
         </div>

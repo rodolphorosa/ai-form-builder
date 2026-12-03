@@ -29,7 +29,7 @@ type ImportState =
     | "success"
     | "failed"
 
-export default function CreateFromImage() {
+export function CreateFromImage() {
     const [open, setOpen] = useState(false)
 
     const [image, setImage] = useState<File | null>()

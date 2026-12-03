@@ -21,7 +21,7 @@ import { FormAccessDenied } from "./form-access-denied"
 import { Form, FormSchema, Item, Path, Project } from "@/features/forms/types/form"
 import { Header } from "./header"
 import { Chat } from "../chat/chat"
-import AppContentWrapper from "../common/app-content-wrapper"
+import { AppContentWrapper } from "../common/app-content-wrapper"
 import { useWorkspace } from "@/contexts/workspace-context"
 
 interface BuilderProps {

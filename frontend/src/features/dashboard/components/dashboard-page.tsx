@@ -1,8 +1,8 @@
-import AppContentWrapper from "@/features/common/app-content-wrapper";
-import CreateBlankForm from "@/features/forms/components/create-blank-form";
-import CreateFromImage from "@/features/forms/components/create-from-image";
-import CreateFromJson from "@/features/forms/components/create-from-json";
-import CreateWithAi from "@/features/forms/components/create-with-ai";
+import {AppContentWrapper} from "@/features/common/app-content-wrapper";
+import {CreateBlankForm} from "@/features/forms/components/create-blank-form";
+import {CreateFromImage} from "@/features/forms/components/create-from-image";
+import {CreateFromJson} from "@/features/forms/components/create-from-json";
+import { CreateWithAi } from "@/features/forms/components/create-with-ai";
 import { Astroid } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { RecentForms } from "./recent-forms";

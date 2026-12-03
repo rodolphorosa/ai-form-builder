@@ -15,7 +15,7 @@ import useForms from "@/features/forms/hooks/use-forms-v1"
 import { useRouter } from "@/i18n/navigation"
 import CreateFormTrigger from "./create-form-trigger"
 
-export default function CreateBlankForm() {
+export function CreateBlankForm() {
     const [open, setOpen] = useState(false)
 
     const [name, setName] = useState<string>("")

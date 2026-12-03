@@ -1,14 +1,40 @@
 'use client'
 
-import { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuGroup, DropdownMenuItem, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuPortal, DropdownMenuSubContent, DropdownMenuSeparator, DropdownMenuLabel } from "@/components/ui/dropdown-menu"
+import { 
+    DropdownMenu, 
+    DropdownMenuTrigger, 
+    DropdownMenuContent, 
+    DropdownMenuGroup, 
+    DropdownMenuItem, 
+    DropdownMenuSub, 
+    DropdownMenuSubTrigger, 
+    DropdownMenuPortal, 
+    DropdownMenuSubContent, 
+    DropdownMenuSeparator, 
+    DropdownMenuLabel 
+} from "@/components/ui/dropdown-menu"
 import { Button } from "@/components/ui/button"
-import { EllipsisVertical, Pencil, FolderInput, FolderPlus, FolderSearch, FolderOpen, Download, FileBraces, Pin, Archive, Copy, Trash, PinOff } from "lucide-react"
+import { 
+    EllipsisVertical, 
+    Pencil, 
+    FolderInput, 
+    FolderPlus, 
+    FolderSearch, 
+    FolderOpen, 
+    Download, 
+    FileBraces, 
+    Pin, 
+    Archive, 
+    Copy, 
+    Trash, 
+    PinOff 
+} from "lucide-react"
 import { FaRegFilePdf } from "react-icons/fa"
 import { useTranslations } from "next-intl"
-import { Form, FormUpdateAction, MoveAction, Project } from "@/features/forms/types/form"
-import RenameForm from "@/features/forms/components/rename-form"
+import { Form, Project } from "@/features/forms/types/form"
+import { RenameForm } from "@/features/forms/components/rename-form"
 import { useState } from "react"
-import CreateProject from "@/features/projects/components/create-project"
+import { CreateProject } from "@/features/projects/components/create-project"
 
 interface Props {
     form: Form,
@@ -23,7 +49,7 @@ interface Props {
     className?: string
 }
 
-export const FormDropdown = ({
+export function FormDropdown({
     form,
     projects,
     onMove,
@@ -34,7 +60,7 @@ export const FormDropdown = ({
     onDuplicate,
     onDelete,
     className
-}: Props) => {
+}: Props) {
     const i18nCommon = useTranslations("Common")
     const i18nForms = useTranslations("Forms")
 
@@ -84,8 +110,16 @@ export const FormDropdown = ({
                                             setCreateProjectOpen(true)
                                         }}
                                     >
-                                        <FolderPlus className="h-4 w-4 shrink-0" />
-                                        <div className="text-sm font-medium truncate">
+                                        <FolderPlus 
+                                            className="h-4 w-4 shrink-0" 
+                                        />
+                                        <div 
+                                            className="
+                                                text-sm 
+                                                font-medium 
+                                                truncate
+                                            "
+                                        >
                                             {i18nForms("new project")}
                                         </div>
                                     </DropdownMenuItem>
@@ -97,8 +131,20 @@ export const FormDropdown = ({
                                                     e.preventDefault()
                                                 }}
                                             >
-                                                <FolderSearch className="h-4 w-4 shrink-0" />
-                                                <div className="text-sm font-medium truncate">
+                                                <FolderSearch 
+                                                    className="
+                                                        h-4 
+                                                        w-4 
+                                                        shrink-0
+                                                    " 
+                                                />
+                                                <div 
+                                                    className="
+                                                        text-sm 
+                                                        font-medium 
+                                                        truncate
+                                                    "
+                                                >
                                                     {i18nForms("search projects")}
                                                 </div>
                                             </DropdownMenuItem>
@@ -241,7 +287,11 @@ export const FormDropdown = ({
                 </DropdownMenuContent>
             </DropdownMenu>
 
-            <RenameForm form={form} open={renameOpen} onOpenChange={setRenameOpen} />
+            <RenameForm 
+                form={form} 
+                open={renameOpen} 
+                onOpenChange={setRenameOpen} 
+            />
 
             <CreateProject 
                 open={createProjectOpen} 

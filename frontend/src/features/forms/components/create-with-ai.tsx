@@ -3,7 +3,7 @@ import CreateFormCard from "./create-form-card";
 import { useTranslations } from "next-intl";
 import CreateFormTrigger from "./create-form-trigger";
 
-export default function CreateWithAi() {
+export function CreateWithAi() {
     const i18nWorkspace = useTranslations("Workspace")
 
     return (
