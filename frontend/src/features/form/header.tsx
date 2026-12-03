@@ -12,7 +12,7 @@ import { Form, Project } from "@/features/forms/types/form"
 import { FaRegFilePdf } from "react-icons/fa";
 import { formatDistanceToNow } from "date-fns"
 import { ptBR } from "date-fns/locale"
-import useForms from "@/features/forms/hooks/use-forms"
+import useForms from "@/features/forms/hooks/use-forms-v1"
 
 interface HeaderProps {
     form: Form | null

@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { useEffect, useState } from "react"
 import { formService } from "@/features/forms/api/form.service"
-import useForms from "@/features/forms/hooks/use-forms"
+import useForms from "@/features/forms/hooks/use-forms-v1"
 import { useRouter } from "@/i18n/navigation"
 
 function ArchivedForms () {

@@ -18,7 +18,7 @@ import {
 import { Button } from "@/components/ui/button"
 import { projectService } from "@/features/projects/api/project.service"
 import { useEffect, useState } from "react"
-import useProjects from "@/features/projects/hooks/use-projects"
+import useProjects from "@/features/projects/hooks/use-projects-v1"
 
 function ArchivedProjects () {
     const locale = useLocale()

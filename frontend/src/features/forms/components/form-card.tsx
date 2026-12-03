@@ -23,8 +23,6 @@ export default function FormCard({ form, projects }: Props) {
                     border 
                     rounded-lg 
                     shadow-sm 
-                    h-fit 
-                    w-[240px]
                 "
             >
                 <div 

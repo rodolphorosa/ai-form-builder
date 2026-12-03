@@ -5,8 +5,11 @@ import CreateFromJson from "@/features/forms/components/create-from-json";
 import CreateWithAi from "@/features/forms/components/create-with-ai";
 import { Astroid } from "lucide-react";
 import { useTranslations } from "next-intl";
+import { RecentForms } from "./recent-forms";
+import { RecentProjects } from "./recent-projects";
+import { DashboardCardsWrapper } from "@/features/common/dashboard-cards-wrapper";
 
-export default function DashboardPage() {
+export function DashboardPage() {
     const i18nCommon = useTranslations("Common")
     const i18nWorkspace = useTranslations("Workspace")
 
@@ -40,27 +43,23 @@ export default function DashboardPage() {
                         />
                         {i18nWorkspace("create today")}
                     </span>
-                    
                     <span className="text-lg">
                         {i18nWorkspace("use AI to create")}
                     </span>
                 </div>
-
                 <div className="flex flex-col gap-2">
                     <div className="text-sm font-medium">
                         Criar novo formulário
                     </div>
-
-                    <div 
-                        className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 items-stretch"
-                    >
+                    <DashboardCardsWrapper>
                         <CreateWithAi />
                         <CreateBlankForm />
                         <CreateFromJson />
                         <CreateFromImage />
-                    </div>
+                    </DashboardCardsWrapper>
                 </div>
-                
+                <RecentForms />
+                <RecentProjects />
             </div>
         </AppContentWrapper>
     )
