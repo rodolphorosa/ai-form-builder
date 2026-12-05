@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
-import { SidebarInset, SidebarProvider } from "@/components/ui/sidebar";
+import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/sidebar";
 import { WorkspaceProvider } from "@/contexts/workspace-context";
-import AppSidebar from "@/features/menus/app-sidebar";
+// import AppSidebar from "@/features/menus/app-sidebar";
+import { AppSidebar } from "@/features/sidebar/components/app-sidebar";
 
 export const metadata: Metadata = {
   title: "AI Form Builder",
@@ -16,12 +17,12 @@ export default function AppLayout({
     return (
         <WorkspaceProvider>
             <SidebarProvider>
-            <AppSidebar />
-            <SidebarInset>
-                <main>
-                    {children}
-                </main>
-            </SidebarInset>
+              <AppSidebar />
+              <SidebarInset>
+                  <main>
+                      {children}
+                  </main>
+              </SidebarInset>
             </SidebarProvider>
       </WorkspaceProvider>
     )

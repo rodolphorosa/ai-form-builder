@@ -1,5 +1,5 @@
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import AppContentWrapper from "../common/app-content-wrapper";
+import { AppContentWrapper } from "../common/app-content-wrapper";
 import ArchivedForms from "./archived-forms";
 import ArchivedProjects from "./archived-projects";
 import { FileText, FolderClosed, Form as FormIcon, Search } from "lucide-react";

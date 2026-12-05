@@ -35,6 +35,7 @@ import { Form, Project } from "@/features/forms/types/form"
 import { RenameForm } from "@/features/forms/components/rename-form"
 import { useState } from "react"
 import { CreateProject } from "@/features/projects/components/create-project"
+import { DeleteForm } from "./delete-form"
 
 interface Props {
     form: Form,
@@ -47,6 +48,7 @@ interface Props {
     onDuplicate: () => void
     onDelete: () => void
     className?: string
+    onOpenChange?: (open: boolean) => void
 }
 
 export function FormDropdown({
@@ -59,19 +61,21 @@ export function FormDropdown({
     onArchive,
     onDuplicate,
     onDelete,
-    className
+    className,
+    onOpenChange
 }: Props) {
     const i18nCommon = useTranslations("Common")
     const i18nForms = useTranslations("Forms")
 
     const [renameOpen, setRenameOpen] = useState(false)
     const [createProjectOpen, setCreateProjectOpen] = useState(false)
+    const [deleteOpen, setDeleteOpen] = useState(false)
 
     return (
         <div
             onClick={(e) => e.stopPropagation()}
         >
-            <DropdownMenu>
+            <DropdownMenu onOpenChange={onOpenChange}>
                 <DropdownMenuTrigger render={(
                     <Button 
                         size="xs" 
@@ -275,7 +279,8 @@ export function FormDropdown({
                             variant="destructive"
                             onClick={(e) => {
                                 e.preventDefault()
-                                onDelete()
+                                // onDelete()
+                                setDeleteOpen(true)
                             }}
                         >
                             <Trash />
@@ -297,6 +302,13 @@ export function FormDropdown({
                 open={createProjectOpen} 
                 onOpenChange={setCreateProjectOpen} 
                 onCreate={(project) => onMove(project)}
+            />
+
+            <DeleteForm 
+                form={form}
+                open={deleteOpen}
+                onOpenChange={setDeleteOpen}
+                onDelete={onDelete}
             />
         </div>
     )

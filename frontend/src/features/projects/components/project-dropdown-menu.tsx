@@ -21,6 +21,7 @@ import { useTranslations } from "next-intl"
 import { Project } from "@/features/forms/types/form"
 import { RenameProject } from "./rename-project"
 import { useState } from "react"
+import { DeleteProject } from "./delete-project"
 
 interface Props {
     project: Project
@@ -29,6 +30,7 @@ interface Props {
     onArchive: () => void
     onDelete: () => void
     className?: string
+    onOpenChange?: (open: boolean) => void
 }
 
 export function ProjectDropdown({
@@ -37,17 +39,19 @@ export function ProjectDropdown({
     onUnpin,
     onArchive,
     onDelete,
-    className
+    className,
+    onOpenChange
 }: Props) {
     const i18nCommon = useTranslations("Common")
 
     const [renameOpen, setRenameOpen] = useState(false)
+    const [deleteOpen, setDeleteOpen] = useState(false)
 
     return (
         <div
             onClick={(e) => e.stopPropagation()}
         >
-            <DropdownMenu>
+            <DropdownMenu onOpenChange={onOpenChange}>
                 <DropdownMenuTrigger render={(
                     <Button 
                         size="xs" 
@@ -108,7 +112,8 @@ export function ProjectDropdown({
                             variant="destructive"
                             onClick={(e) => {
                                 e.preventDefault()
-                                onDelete()
+                                // onDelete()
+                                setDeleteOpen(true)
                             }}
                         >
                             <Trash />
@@ -124,6 +129,13 @@ export function ProjectDropdown({
                 project={project} 
                 open={renameOpen} 
                 onOpenChange={setRenameOpen} 
+            />
+
+            <DeleteProject 
+                project={project}
+                open={deleteOpen}
+                onOpenChange={setDeleteOpen}
+                onDelete={onDelete}
             />
         </div>
     )

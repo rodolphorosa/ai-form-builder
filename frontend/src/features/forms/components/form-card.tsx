@@ -10,6 +10,7 @@ import { useUpdateForm } from "../hooks/use-update-form"
 import { UpdateFormRequest } from "@/api/types"
 import { toast } from "sonner"
 import { useDuplicateForm } from "../hooks/use-duplicate-form"
+import { MarqueeText } from "@/features/common/marquee-text"
 
 interface Props {
     form: Form
@@ -72,6 +73,7 @@ export function FormCard({ form, projects }: Props) {
                             scale-[0.95] 
                             origin-top 
                             overflow-y-auto 
+                            scrollbar-none 
                             transition-transform 
                             duration-300 
                             group-hover:scale-100

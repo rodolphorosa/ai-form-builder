@@ -11,6 +11,7 @@ import { AuthProvider } from "@/contexts/auth-context";
 import QueryProvider from "@/providers/query-provider";
 
 import { Toaster } from "@/components/ui/sonner"
+import { TooltipProvider } from "@/components/ui/tooltip";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'});
 
