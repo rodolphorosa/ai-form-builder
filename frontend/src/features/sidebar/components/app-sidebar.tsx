@@ -45,6 +45,7 @@ import { useForms } from "@/features/forms/hooks/use-forms"
 import { SidebarFormItem } from "./sidebar-form-item"
 import { useProjects } from "@/features/projects/hooks/use-projects"
 import { SidebarProjectItem } from "./sidebar-project-item"
+import { useRouter } from "@/i18n/navigation"
 
 function UserInfo({ user }: { user: User | null }) {
     return (
@@ -79,6 +80,8 @@ export function AppSidebar() {
     const { isMobile, setOpen } = useSidebar()
 
     const { user, logout } = useAuth()
+    
+    const router = useRouter()
 
     const i18nSidebar = useTranslations("Sidebar")
 
@@ -248,7 +251,9 @@ export function AppSidebar() {
                                         <CircleUserIcon />
                                         {i18nSidebar("profile")}
                                     </DropdownMenuItem>
-                                    <DropdownMenuItem>
+                                    <DropdownMenuItem
+                                        onClick={() => router.push(`/settings`)}
+                                    >
                                         <SettingsIcon />
                                         {i18nSidebar("settings")}
                                     </DropdownMenuItem>

@@ -3,7 +3,6 @@ import {
     FolderClosedIcon, 
     HomeIcon, 
     LibraryBigIcon, 
-    LucideIcon, 
     SearchIcon, 
     Trash2Icon 
 } from "lucide-react"

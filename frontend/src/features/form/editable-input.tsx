@@ -122,7 +122,7 @@ export const EditableComponent = ({
                 { 
                     subject: item, 
                     provider: "openai", 
-                    model: "gpt-4.1-nano" 
+                    model: "gpt-5-nano" 
                 }
             )
 
