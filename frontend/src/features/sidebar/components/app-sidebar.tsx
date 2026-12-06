@@ -233,7 +233,7 @@ export function AppSidebar() {
                                     min-w-56 
                                     rounded-lg
                                 "
-                                side="right"
+                                side="top"
                                 align="end"
                                 sideOffset={4}
                             >

@@ -1,7 +1,14 @@
 import { Button } from "@/components/ui/button"
-import { Dialog, DialogClose, DialogContent, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
+import { 
+    Dialog, 
+    DialogClose, 
+    DialogContent, 
+    DialogFooter, 
+    DialogHeader, 
+    DialogTitle 
+} from "@/components/ui/dialog"
 import { Project } from "@/features/forms/types/form"
-import { CircleAlertIcon, TriangleAlertIcon } from "lucide-react"
+import { CircleAlertIcon } from "lucide-react"
 import { useTranslations } from "next-intl"
 
 interface Props {

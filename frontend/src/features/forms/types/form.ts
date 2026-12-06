@@ -40,9 +40,9 @@ interface ValidationRules {
 
 export type Validation = Partial<ValidationRules>
 
-type OptionValue = string | number | boolean
+type OptionValue = string | number | boolean | null
 
-export interface Option<T extends OptionValue = string> {
+export interface Option<T extends OptionValue = OptionValue> {
     value: T
     label: string
     extra?: Record<string,unknown>

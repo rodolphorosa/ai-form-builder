@@ -134,6 +134,7 @@ export function FormDropdown({
                                                 onClick={(e) => {
                                                     e.preventDefault()
                                                 }}
+                                                disabled
                                             >
                                                 <FolderSearch 
                                                     className="
@@ -279,7 +280,6 @@ export function FormDropdown({
                             variant="destructive"
                             onClick={(e) => {
                                 e.preventDefault()
-                                // onDelete()
                                 setDeleteOpen(true)
                             }}
                         >

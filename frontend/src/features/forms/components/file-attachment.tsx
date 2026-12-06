@@ -11,9 +11,9 @@ import {
 } from "@/components/ui/attachment"
 import { FileBraces, X } from "lucide-react"
 import { FaRegFilePdf } from "react-icons/fa"
-import { formatFileSize } from "../../dialogs/utils"
 import { FileMetadata, FileType, Orientation } from "../types/files"
 import { FILE_TYPE_LABELS } from "../constants/file-types"
+import { formatFileSize } from "../utils/utlis"
 
 interface Props {
     file: File

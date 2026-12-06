@@ -3,6 +3,7 @@ import { SidebarInset, SidebarProvider, SidebarTrigger } from "@/components/ui/s
 import { WorkspaceProvider } from "@/contexts/workspace-context";
 // import AppSidebar from "@/features/menus/app-sidebar";
 import { AppSidebar } from "@/features/sidebar/components/app-sidebar";
+import { SettingsDialog } from "@/features/settings/components/settings-dialog";
 
 export const metadata: Metadata = {
   title: "AI Form Builder",
@@ -19,10 +20,12 @@ export default function AppLayout({
             <SidebarProvider>
               <AppSidebar />
               <SidebarInset>
+                  {/* <SidebarTrigger /> */}
                   <main>
                       {children}
                   </main>
               </SidebarInset>
+              <SettingsDialog />
             </SidebarProvider>
       </WorkspaceProvider>
     )
