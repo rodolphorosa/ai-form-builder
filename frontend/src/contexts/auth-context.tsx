@@ -1,10 +1,10 @@
 "use client"
 
 import { createContext, useContext, useEffect, useState } from "react"
-import { useRouter } from "next/navigation"
 import { authService } from "@/api/auth.service"
 
 import { User } from "@/types/system"
+import { useRouter } from "@/i18n/navigation"
 
 
 interface AuthContextType {

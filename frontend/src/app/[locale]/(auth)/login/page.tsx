@@ -1,8 +1,8 @@
-import Image from "next/image";
-import { Login } from "@/features/workspace/login";
+import Image from "next/image"
+import { LoginPage } from "@/features/login/components/login-page"
 
 export default function Home() {
   return (
-    <Login />
+    <LoginPage />
   );
 }

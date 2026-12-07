@@ -23,7 +23,6 @@ import {
     SidebarTrigger, 
     useSidebar 
 } from "@/components/ui/sidebar"
-import { useAuth } from "@/contexts/auth-context"
 import { User } from "@/types/system"
 import { 
     AstroidIcon, 
@@ -46,6 +45,8 @@ import { SidebarFormItem } from "./sidebar-form-item"
 import { useProjects } from "@/features/projects/hooks/use-projects"
 import { SidebarProjectItem } from "./sidebar-project-item"
 import { useRouter } from "@/i18n/navigation"
+import { useCurrentUser } from "@/features/login/hooks/use-current-user"
+import { useLogout } from "../hooks/use-logout"
 
 function UserInfo({ user }: { user: User | null }) {
     return (
@@ -79,7 +80,8 @@ function UserInfo({ user }: { user: User | null }) {
 export function AppSidebar() {
     const { isMobile, setOpen } = useSidebar()
 
-    const { user, logout } = useAuth()
+    const { mutate: logout } = useLogout()
+    const { data: user } = useCurrentUser()
     
     const router = useRouter()
 
@@ -225,7 +227,7 @@ export function AppSidebar() {
                                             data-[state=open]:text-sidebar-accent-foreground
                                         "
                                     >
-                                        <UserInfo user={user} />
+                                        <UserInfo user={user!} />
                                     </SidebarMenuButton>
                                 }
                             />
@@ -241,7 +243,7 @@ export function AppSidebar() {
                                 sideOffset={4}
                             >
                                 <div className="flex flex-row gap-2">
-                                    <UserInfo user={user} />
+                                    <UserInfo user={user!} />
                                 </div>
                                 
                                 <DropdownMenuSeparator />
@@ -262,7 +264,10 @@ export function AppSidebar() {
                                 <DropdownMenuSeparator />
                                 
                                 <DropdownMenuGroup>
-                                    <DropdownMenuItem variant="destructive">
+                                    <DropdownMenuItem 
+                                        variant="destructive"
+                                        onClick={() => logout()}
+                                    >
                                         <LogOutIcon />
                                         {i18nSidebar("logout")}
                                     </DropdownMenuItem>
