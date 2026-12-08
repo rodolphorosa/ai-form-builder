@@ -20,7 +20,7 @@ interface DataTableProps<TData, TValue> {
   onRowClick?: (row: unknown) => void
 }
 
-function DataTable<TData, TValue>({
+export function DataTable<TData, TValue>({
     columns,
     data,
     onRowClick
@@ -94,5 +94,3 @@ function DataTable<TData, TValue>({
         </div>
     )
 }
-
-export default DataTable

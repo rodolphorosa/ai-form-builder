@@ -4,7 +4,7 @@ import { Form } from "@/features/forms/types/form"
 import { ColumnDef } from "@tanstack/react-table"
 import { FileText, FolderClosed, FolderOpen } from "lucide-react"
 import { useLocale, useTranslations } from "next-intl"
-import DataTable from "../table/table"
+import { DataTable } from "../common/data-table"
 
 function ProjectPage() {
     const locale = useLocale()

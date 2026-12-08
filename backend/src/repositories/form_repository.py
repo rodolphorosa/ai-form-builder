@@ -71,7 +71,14 @@ class FormRepository:
     
 
     def get_by_project(self, project_id: UUID) -> list[Form]:
-        return self.db.query(Form).filter(Form.project_id == project_id).all()
+        return (
+            self.db.query(Form)
+            .filter(Form.project_id == project_id)
+            .filter(Form.is_archived == False)
+            .filter(Form.is_deleted == False)
+            .order_by(Form.updated_at.desc())
+            .all()
+        )
 
     
     def get_by_user(self, user_id: UUID) -> list[Form]:

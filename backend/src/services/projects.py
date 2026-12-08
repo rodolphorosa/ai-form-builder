@@ -38,6 +38,11 @@ class ProjectService:
         repository = ProjectRepository(self.db)
         return repository.create(user, name, description)
 
+
+    def get_by_id(self, id: UUID, user: User):
+        repository = ProjectRepository(self.db)
+        return repository.get_by_id(id, user.id)
+
     
     def get_by_user(self, user: User):
         repository = ProjectRepository(self.db)
@@ -49,9 +54,9 @@ class ProjectService:
         return repository.get_archived(user_id=user.id)
 
 
-    def update(self, id: UUID, request: UpdateProjectRequest):
+    def update(self, id: UUID, user: User, request: UpdateProjectRequest):
         repository = ProjectRepository(self.db)
-        project = repository.get_by_id(id)
+        project = repository.get_by_id(id, user.id)
 
         updates = request.model_dump(exclude_unset=True)
 

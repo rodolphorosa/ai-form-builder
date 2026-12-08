@@ -4,7 +4,7 @@ import { useWorkspace } from "@/contexts/workspace-context"
 import { Project } from "@/features/forms/types/form"
 import { ColumnDef } from "@tanstack/react-table"
 import { useLocale, useTranslations } from "next-intl"
-import DataTable from "../table/table"
+import { DataTable } from "../common/data-table"
 import { ArchiveX, Ellipsis, FolderArchive, Trash } from "lucide-react"
 import { parseUpdateDate } from "@/lib/utils"
 import { 

@@ -53,5 +53,9 @@ export const formService = {
 
     getConversation(id: string): Promise<ApiResponse<{ id: string, messages: Message[] }>> {
         return api.get<ApiResponse<{ id: string, messages: Message[] }>>(`/forms/${id}/conversation`)
+    },
+
+    getByProject(projectId: string): Promise<ApiResponse<Form[]>> {
+        return api.get<ApiResponse<Form[]>>(`/projects/${projectId}/forms`)
     }
 }

@@ -35,6 +35,7 @@ from src.schemas.schema import (
 from src.llm.factory import ProviderType
 from src.database.models.user import User
 from src.domain.exceptions.form import FormAccessDenied, FormNotFound
+from src.domain.exceptions.project import ProjectAccessDenied
 
 from uuid import uuid4
 
@@ -311,7 +312,7 @@ class FormService:
         if not form:
             raise FormNotFound()
 
-        project = project_reposity.get_by_id(form.project_id)
+        project = project_reposity.get_by_id(form.project_id, user_id=user.id)
 
         if user.id != project.user_id:
             raise FormAccessDenied()
@@ -342,6 +343,18 @@ class FormService:
         """
 
         return get_improvement_suggestions(prompt=prompt, provider=provider)
+
+
+    def get_forms_by_project(self, project_id: str, user: User):
+        form_repository = FormRepository(self.db)
+        project_repository = ProjectRepository(self.db)
+
+        project = project_repository.get_by_id(project_id, user_id=user.id)
+
+        if project.user_id != user.id:
+            raise ProjectAccessDenied()
+
+        return form_repository.get_by_project(project_id=project_id)
 
 
     def duplicate_form(self, user: User, id: UUID):

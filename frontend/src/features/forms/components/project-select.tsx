@@ -43,6 +43,7 @@ export default function ProjectSelect({ onValueChange }: Props) {
             <SelectContent>
                 <SelectGroup>
                     {options.map(option => (
+                        // @ts-ignore
                         <SelectItem key={option.value} value={option.value}>
                             {option.label}
                         </SelectItem>

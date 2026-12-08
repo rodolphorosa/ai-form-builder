@@ -108,10 +108,11 @@ class ProjectRepository:
             .all()
         )
     
-    def get_by_id(self, id: UUID) -> Project | None:
+    def get_by_id(self, id: UUID, user_id: UUID) -> Project | None:
         return (
             self.db.query(Project)
             .filter(Project.id == id)
+            .filter(Project.user_id == user_id)
             .first()
         )
     

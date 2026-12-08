@@ -17,6 +17,7 @@
     "@tanstack/react-table": "^8.21.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
+    "cn": "^0.5.2",
     "country-flag-icons": "^1.6.20",
     "date-fns": "^4.4.0",
     "lodash": "^4.18.1",

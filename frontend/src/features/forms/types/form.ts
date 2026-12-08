@@ -94,7 +94,7 @@ export interface Project {
     pinned: boolean
     archived: boolean
     deleted: boolean
-    formCount?: number
+    formCount: number
 }
 
 export interface Form {

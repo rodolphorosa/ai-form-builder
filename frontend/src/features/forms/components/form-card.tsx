@@ -132,22 +132,24 @@ export function FormCard({ form, projects }: Props) {
                                 {form.name}
                             </div>
 
-                            <div 
-                                className="
-                                    text-xs 
-                                    font-medium 
-                                    text-muted-foreground 
-                                    truncate
-                                "
-                            >
-                                {
-                                    projects?.
-                                    find(
-                                        it => it.id === form.projectId
-                                    )?.
-                                    name ?? "Sem projeto"
-                                }
-                            </div>
+                            {projects && (
+                                <div 
+                                    className="
+                                        text-xs 
+                                        font-medium 
+                                        text-muted-foreground 
+                                        truncate
+                                    "
+                                >
+                                    {
+                                        projects.
+                                        find(
+                                            it => it.id === form.projectId
+                                        )?.
+                                        name ?? "Sem projeto"
+                                    }
+                                </div>
+                            )}
                             
                             <div 
                                 className="

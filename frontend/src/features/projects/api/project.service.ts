@@ -7,7 +7,6 @@ const api = new ApiClient()
 export const projectService = {
     getById(id: string): Promise<ApiResponse<Project>> {
         return api.get<ApiResponse<Project>>(`/projects/${id}`)
-
     },
 
     getAll(): Promise<ApiResponse<Project[]>> {

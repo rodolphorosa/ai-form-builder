@@ -29,6 +29,7 @@ interface Props {
     onUnpin: () => void
     onArchive: () => void
     onDelete: () => void
+    variant?: "default" | "outline" | "secondary" | "ghost" | "destructive" | "link"
     className?: string
     onOpenChange?: (open: boolean) => void
 }
@@ -39,6 +40,7 @@ export function ProjectDropdown({
     onUnpin,
     onArchive,
     onDelete,
+    variant,
     className,
     onOpenChange
 }: Props) {
@@ -55,7 +57,7 @@ export function ProjectDropdown({
                 <DropdownMenuTrigger render={(
                     <Button 
                         size="xs" 
-                        variant="ghost" 
+                        variant={variant ?? "ghost"}
                         onClick={(e) => e.preventDefault()}
                         className={className}
                     >
