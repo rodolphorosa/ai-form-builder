@@ -5,6 +5,7 @@ import { useProject } from "../hooks/use-project"
 import { useUpdateProject } from "../hooks/use-update-project"
 import { ProjectDropdown } from "./project-dropdown-menu"
 import { toast } from "sonner"
+import { cn } from "@/lib/utils"
 
 interface Props {
     id: string
@@ -30,13 +31,16 @@ export function ProjectHeader({ id }: Props) {
     
     return (
         <div className="flex flex-col gap-4 border-b pb-4">
-            <div className="flex flex-row justify-between items-center">
+            <div className="flex flex-row justify-between align-top">
                 <div className="flex flex-col gap-2">
                     <span className="text-xl font-semibold">
                         {project.name}
                     </span>
-                    <span className="font-medium text-muted-foreground">
-                        {project.description}
+                    <span className={cn(
+                        "font-medium text-muted-foreground",
+                        !project.description && "invisible"
+                    )}>
+                        {project.description || "Project description"}
                     </span>
                 </div>
                 <ProjectDropdown 

@@ -1,3 +1,4 @@
+import { Project } from "@/features/projects/types/project"
 import { LogicRule } from "../../../types/logic"
 
 export const InputTypes = {
@@ -84,18 +85,6 @@ export const ProviderTypes = {
 } as const
 
 export type ProviderType = typeof ProviderTypes[keyof typeof ProviderTypes]
-
-export interface Project {
-    id: string
-    name: string
-    description?: string
-    createdAt: number
-    updatedAt: number
-    pinned: boolean
-    archived: boolean
-    deleted: boolean
-    formCount: number
-}
 
 export interface Form {
     id: string

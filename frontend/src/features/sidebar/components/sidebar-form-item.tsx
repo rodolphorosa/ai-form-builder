@@ -9,11 +9,13 @@ import { UpdateFormRequest } from "@/api/types"
 import { FormDropdown } from "@/features/forms/components/form-dropdown-menu"
 import { useDuplicateForm } from "@/features/forms/hooks/use-duplicate-form"
 import { useUpdateForm } from "@/features/forms/hooks/use-update-form"
-import { Form, Project } from "@/features/forms/types/form"
+import { Form } from "@/features/forms/types/form"
 import { Link, usePathname } from "@/i18n/navigation"
 import { cn } from "@/lib/utils"
 
 import { MarqueeText } from "../../common/marquee-text"
+import { Project } from "@/features/projects/types/project"
+import { useMoveForm } from "@/features/forms/hooks/use-move-form"
 
 interface Props {
     form: Form
@@ -30,6 +32,7 @@ export function SidebarFormItem({ form, projects, displayIcon }: Props) {
     const isActive = pathname === `/forms/${form.id}`
 
     const { mutate: updateForm } = useUpdateForm()
+    const { mutate: moveForm} = useMoveForm()
     const { mutate: duplicateForm } = useDuplicateForm()
 
     function handleUpdate(payload: UpdateFormRequest) {
@@ -40,6 +43,13 @@ export function SidebarFormItem({ form, projects, displayIcon }: Props) {
                 onError: () => toast.error("Não foi possível atualizar o formulário.")
             }
         )
+    }
+
+    function handleMove(sourceId: string, targetId: string) {
+        moveForm({ formId: form.id, sourceId, targetId }, {
+            onSuccess: () => toast.success("Formulário movido com sucesso"),
+            onError: () => toast.error("Não foi possível mover o formulário.")
+        })
     }
 
     function handleDuplicate() {
@@ -119,7 +129,7 @@ export function SidebarFormItem({ form, projects, displayIcon }: Props) {
                     form={form}
                     projects={projects}
                     onMove={(project) => {
-                        handleUpdate({ projectId: project.id })
+                        handleMove(form.projectId, project.id)
                     }}
                     onExport={(format) => {}}
                     onPin={() => handleUpdate({ pinned: true })}

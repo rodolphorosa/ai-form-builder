@@ -18,11 +18,12 @@ import { UpdateFormRequest } from "@/api/types"
 import { useRouter } from "@/i18n/navigation"
 import { ApiError } from "@/api/client"
 import { FormAccessDenied } from "./form-access-denied"
-import { Form, FormSchema, Item, Path, Project } from "@/features/forms/types/form"
+import { Form, FormSchema, Item, Path } from "@/features/forms/types/form"
 import { Header } from "./header"
 import { Chat } from "../chat/chat"
 import { AppContentWrapper } from "../common/app-content-wrapper"
 import { useWorkspace } from "@/contexts/workspace-context"
+import { Project } from "../projects/types/project"
 
 interface BuilderProps {
 }

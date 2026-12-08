@@ -24,7 +24,7 @@ export function ProjectSummary({ id }: Props) {
             flex flex-col
             divide-y divide-border
             md:flex-row md:divide-y-0 md:divide-x
-            border rounded-lg py-2
+            border rounded-lg 
         ">
             <ProjectInfoCard
                 info="Formulários"
@@ -46,7 +46,7 @@ function ProjectInfoCard({ info, value }: { info: string, value: string }) {
     return (
         <div className="
             flex flex-1 flex-col gap-1
-            px-4
+            px-4 py-2
         ">
             <span className="text-muted-foreground text-sm">
                 {info}

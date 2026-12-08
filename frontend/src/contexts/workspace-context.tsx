@@ -2,9 +2,10 @@
 
 import { formService } from "@/features/forms/api/form.service";
 import { projectService } from "@/features/projects/api/project.service";
-import { Form, Project } from "@/features/forms/types/form";
+import { Form } from "@/features/forms/types/form";
 import { createContext, useContext, useEffect, useState } from "react";
 import { useAuth } from "./auth-context";
+import { Project } from "@/features/projects/types/project";
 
 interface WorkspaceContextType {
     projects: Project[]

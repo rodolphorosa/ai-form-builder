@@ -31,11 +31,12 @@ import {
 } from "lucide-react"
 import { FaRegFilePdf } from "react-icons/fa"
 import { useTranslations } from "next-intl"
-import { Form, Project } from "@/features/forms/types/form"
+import { Form } from "@/features/forms/types/form"
 import { RenameForm } from "@/features/forms/components/rename-form"
 import { useState } from "react"
 import { CreateProject } from "@/features/projects/components/create-project"
 import { DeleteForm } from "./delete-form"
+import { Project } from "@/features/projects/types/project"
 
 interface Props {
     form: Form,

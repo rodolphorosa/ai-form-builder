@@ -1,10 +1,10 @@
-import { Project } from "@/features/forms/types/form";
 import { ProjectDropdown } from "@/features/projects/components/project-dropdown-menu";
 import { parseUpdateDate } from "@/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { useUpdateProject } from "../hooks/use-update-project";
 import { UpdateProjectRequest } from "@/api/types";
 import { toast } from "sonner";
+import { Project } from "../types/project";
 
 interface Props {
     project: Project

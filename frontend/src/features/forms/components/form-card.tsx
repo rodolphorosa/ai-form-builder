@@ -2,7 +2,7 @@
 
 import { Link } from "@/i18n/navigation"
 import { parseUpdateDate } from "@/lib/utils"
-import { Form, Project } from "@/features/forms/types/form"
+import { Form } from "@/features/forms/types/form"
 import { FormSectionThumbnail } from "./form-section-thumbnail"
 import { FormDropdown } from "./form-dropdown-menu"
 import { useLocale, useTranslations } from "next-intl"
@@ -11,24 +11,37 @@ import { UpdateFormRequest } from "@/api/types"
 import { toast } from "sonner"
 import { useDuplicateForm } from "../hooks/use-duplicate-form"
 import { MarqueeText } from "@/features/common/marquee-text"
+import { Project } from "@/features/projects/types/project"
+import { useMoveForm } from "../hooks/use-move-form"
+import { useProjects } from "@/features/projects/hooks/use-projects"
 
 interface Props {
     form: Form
-    projects?: Project[]
 }
 
-export function FormCard({ form, projects }: Props) {
+export function FormCard({ form }: Props) {
     const locale = useLocale()
     const i18nCommon = useTranslations("Common")
 
     const { mutate: updateForm } = useUpdateForm()
-
+    const { mutate: moveForm } = useMoveForm()
     const { mutate: duplicateForm } = useDuplicateForm()
+
+    const { data: response } = useProjects()
+
+    const projects = response?.data ?? []
 
     function handleUpdate(payload: UpdateFormRequest) {
         updateForm({ id: form.id, payload }, {
             onSuccess: () => toast.success("Formulário atualizado com sucesso!"),
             onError: () => toast.error("Não foi possível atualizar o formulário.")
+        })
+    }
+
+    function handleMove(sourceId: string, targetId: string) {
+        moveForm({ formId: form.id, sourceId, targetId }, {
+            onSuccess: () => toast.success("Formulário movido com sucesso!"),
+            onError: () => toast.error("Não foi possível mover o formulário.")
         })
     }
 
@@ -170,11 +183,9 @@ export function FormCard({ form, projects }: Props) {
                         <FormDropdown 
                             form={form}
                             projects={projects ?? []}
-                            onMove={
-                                (project) => {
-                                    handleUpdate({ "projectId": project.id })
-                                }
-                            }
+                            onMove={(project) => {
+                                handleMove(form.projectId, project.id)
+                            }}
                             onExport={(format) => {}}
                             onPin={() => handleUpdate({ "pinned": true })}
                             onUnpin={() => handleUpdate({ "pinned": false })}

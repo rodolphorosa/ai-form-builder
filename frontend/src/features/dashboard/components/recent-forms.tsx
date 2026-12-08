@@ -65,8 +65,7 @@ export function RecentForms() {
                 {forms.slice(0, 4).map(form => (
                     <FormCard 
                         key={form.id} 
-                        form={form} 
-                        projects={projects} 
+                        form={form}
                     />
                 ))}
             </DashboardCardsWrapper>

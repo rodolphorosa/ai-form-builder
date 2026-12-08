@@ -47,8 +47,8 @@ export function FormsList({ projectId }: Props) {
                 </h2>
 
                 <div className="
-                    flex flex-col gap-2
-                    sm:flex-row sm:items-center sm:justify-between
+                    flex flex-col gap-2 justify-between
+                    sm:flex-row sm:items-center 
                 ">
                     <Input
                         type="text"

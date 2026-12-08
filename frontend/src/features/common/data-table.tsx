@@ -1,30 +1,36 @@
-import { 
-    ColumnDef, 
-    flexRender, 
-    getCoreRowModel, 
-    useReactTable 
-} from "@tanstack/react-table"
+
 import {
-  Table,
-  TableBody,
-  TableCell,
-  TableHead,
-  TableHeader,
-  TableRow,
+    ColumnDef,
+    flexRender,
+    getCoreRowModel,
+    useReactTable
+} from "@tanstack/react-table"
+
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
 } from "@/components/ui/table"
+
 import { cn } from "@/lib/utils"
 
 interface DataTableProps<TData, TValue> {
-  columns: ColumnDef<TData, TValue>[]
-  data: TData[]
-  onRowClick?: (row: unknown) => void
+    columns: ColumnDef<TData, TValue>[]
+    data: TData[]
+    onRowClick?: (row: TData) => void
+    emptyMessage?: string
 }
 
 export function DataTable<TData, TValue>({
     columns,
     data,
-    onRowClick
+    onRowClick,
+    emptyMessage = "Nenhum resultado encontrado."
 }: DataTableProps<TData, TValue>) {
+
     const table = useReactTable({
         data,
         columns,
@@ -32,63 +38,64 @@ export function DataTable<TData, TValue>({
     })
 
     return (
-        <div className="flex flex-1 w-full overflow-hidden rounded-md border">
+        <div className="w-full min-w-0 overflow-hidden rounded-lg border bg-card shadow-sm">
             <Table>
-                <TableHeader>
+                <TableHeader className="bg-muted/30">
                     {table.getHeaderGroups().map((headerGroup) => (
-                        <TableRow 
-                            key={headerGroup.id}
-                        >
-                            {headerGroup.headers.map((header) => {
-                                return (
-                                <TableHead 
+                        <TableRow key={headerGroup.id}>
+                            {headerGroup.headers.map((header) => (
+                                <TableHead
                                     key={header.id}
-                                    className="text-sm font-medium px-4 py-2"
+                                    className="h-11 px-4 text-xs font-semibold text-muted-foreground"
                                 >
                                     {header.isPlaceholder
-                                    ? null
-                                    : flexRender(
-                                        header.column.columnDef.header,
-                                        header.getContext()
-                                        )}
+                                        ? null
+                                        : flexRender(
+                                            header.column.columnDef.header,
+                                            header.getContext()
+                                        )
+                                    }
                                 </TableHead>
-                                )
-                            })}
+                            ))}
                         </TableRow>
                     ))}
                 </TableHeader>
+
                 <TableBody>
-                {table.getRowModel().rows?.length ? (
-                    table.getRowModel().rows.map((row) => (
-                        <TableRow
-                            key={row.id}
-                            data-state={row.getIsSelected() && "selected"}
-                            className={cn(
-                                onRowClick && "cursor-pointer",
-                                row.id == "actions" && "max-w-12"
-                            )}
-                            onClick={(e) => {
-                                onRowClick?.(row.original)
-                            }}
-                        >
-                            {row.getVisibleCells().map((cell) => (
-                                <TableCell 
-                                    key={cell.id}
-                                    className="text-sm font-normal px-4 py-2"
-                                >
-                                    {flexRender(cell.column.columnDef.cell, cell.getContext())}
-                                </TableCell>
-                            ))}
-                        </TableRow>
+                    {table.getRowModel().rows.length > 0 ? (
+                        table.getRowModel().rows.map((row) => (
+                            <TableRow
+                                key={row.id}
+                                data-state={row.getIsSelected() && "selected"}
+                                className={cn(
+                                    "transition-colors hover:bg-muted/30",
+                                    onRowClick && "cursor-pointer"
+                                )}
+                                onClick={() => onRowClick?.(row.original)}
+                            >
+                                {row.getVisibleCells().map((cell) => (
+                                    <TableCell
+                                        key={cell.id}
+                                        className="px-4 py-3 text-sm font-normal"
+                                    >
+                                        {flexRender(
+                                            cell.column.columnDef.cell,
+                                            cell.getContext()
+                                        )}
+                                    </TableCell>
+                                ))}
+                            </TableRow>
                         ))
                     ) : (
                         <TableRow>
-                            <TableCell colSpan={columns.length} className="h-24 text-center">
-                                No results.
+                            <TableCell
+                                colSpan={table.getVisibleLeafColumns().length}
+                                className="h-28 text-center text-sm text-muted-foreground"
+                            >
+                                {emptyMessage}
                             </TableCell>
                         </TableRow>
-                    )
-                }
+                    )}
                 </TableBody>
             </Table>
         </div>
