@@ -131,10 +131,10 @@ class FormService:
         return { "response": response, "form": form }
     
 
-    def create_blank(self, name: str, description: str | None, project_id: UUID):
+    def create_blank(self, name: str, description: str | None, project_id: UUID, user: User):
         project_repository = ProjectRepository(self.db)
 
-        project = project_repository.get_by_id(project_id)
+        project = project_repository.get_by_id(project_id, user_id=user.id)
 
         if not project:
             raise Exception("Project not found")

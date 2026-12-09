@@ -73,4 +73,4 @@ def logout(
 def get_me(
     current_user: User = Depends(get_current_user)
 ):
-    return { "data": current_user }
+    return { "data": UserResponse.from_model(current_user) }

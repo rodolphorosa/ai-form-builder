@@ -28,7 +28,9 @@ import {
     AstroidIcon, 
     ChevronDownIcon, 
     CircleUserIcon, 
+    HomeIcon, 
     LogOutIcon, 
+    SearchIcon, 
     SettingsIcon, 
     UserIcon 
 } from "lucide-react"
@@ -47,6 +49,8 @@ import { SidebarProjectItem } from "./sidebar-project-item"
 import { useRouter } from "@/i18n/navigation"
 import { useCurrentUser } from "@/features/login/hooks/use-current-user"
 import { useLogout } from "../hooks/use-logout"
+import { SearchDialog } from "./search-dialog"
+import { useState } from "react"
 
 function UserInfo({ user }: { user: User | null }) {
     return (
@@ -78,6 +82,8 @@ function UserInfo({ user }: { user: User | null }) {
 }
 
 export function AppSidebar() {
+    const [searchOpen, setSearchOpen] = useState(false)
+
     const { isMobile, setOpen } = useSidebar()
 
     const { mutate: logout } = useLogout()
@@ -92,6 +98,10 @@ export function AppSidebar() {
 
     const forms = formsResponse?.data ?? []
     const projects = projectsResopnse?.data ?? []
+
+    const actions = {
+        search: () => setSearchOpen(true)
+    }
 
     return (
         <Sidebar variant="sidebar" collapsible="icon">
@@ -127,12 +137,18 @@ export function AppSidebar() {
                 <SidebarGroup>
                     <SidebarGroupContent>
                         <SidebarMenu>
-                            {MENU_OPTIONS.map(option => (
+                            {MENU_OPTIONS.map((option) => (
                                 <SidebarMenuOption 
                                     key={option.title}
-                                    title={i18nSidebar(option.title)} 
-                                    icon={option.icon} 
-                                    href={option.href}
+                                    title={i18nSidebar(option.title)}
+                                    icon={option.icon}
+                                    {...(option.role === "link" ? {
+                                        role: "link",
+                                        href: option.href
+                                    }: {
+                                        role: "button",
+                                        action: actions[option.actionKey as keyof typeof actions]
+                                    })}
                                 />
                             ))}
                         </SidebarMenu>
@@ -277,6 +293,8 @@ export function AppSidebar() {
                     </SidebarMenuItem>
                 </SidebarMenu>
             </SidebarFooter>
+
+            <SearchDialog open={searchOpen} onOpenChange={setSearchOpen} />
         </Sidebar>
     )
 }

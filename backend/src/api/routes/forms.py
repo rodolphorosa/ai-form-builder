@@ -128,7 +128,8 @@ def create_blank(
     form = service.create_blank(
         name=data.name, 
         description=data.description, 
-        project_id=data.project_id
+        project_id=data.project_id,
+        user=current_user
     )
 
     return { "data": FormResponse.from_model(form) }

@@ -2,24 +2,43 @@ import { SidebarMenuButton, SidebarMenuItem } from "@/components/ui/sidebar"
 import { Link } from "@/i18n/navigation"
 import { LucideIcon } from "lucide-react"
 
-interface Props {
+type BaseProps = {
     title: string
     icon: LucideIcon
-    href: string
-    action?: () => void
 }
 
-export function SidebarMenuOption({ title, icon, href, action }: Props) {
+type Props = BaseProps & (
+    | {
+        role: "link"
+        href: string
+    } | {
+        role: "button"
+        action: () => void
+    }
+)
+
+export function SidebarMenuOption({ title, icon, ...props }: Props) {
     const IconComponent = icon as React.ComponentType<{ className?: string }>
     
     return (
-        <Link href={href}>
-            <SidebarMenuItem>
-                <SidebarMenuButton tooltip={title}>
+        <>
+            {props.role == "link" && (
+                <Link href={props.href}>
+                    <SidebarMenuItem>
+                        <SidebarMenuButton tooltip={title}>
+                            <IconComponent />
+                            {title}
+                        </SidebarMenuButton>
+                    </SidebarMenuItem>
+                </Link>
+            )}
+
+            {props.role == "button" && (
+                <SidebarMenuButton onClick={props.action}>
                     <IconComponent />
                     {title}
                 </SidebarMenuButton>
-            </SidebarMenuItem>
-        </Link>
+            )}
+        </>
     )
 }

@@ -25,7 +25,7 @@ export default async function AppLayout({
             <SidebarProvider>
               <AppSidebar />
               <SidebarInset>
-                  {/* <SidebarTrigger /> */}
+                  {/* <SidebarTrigger className="mx-1.5 my-2.5" /> */}
                   <main>
                       {children}
                   </main>

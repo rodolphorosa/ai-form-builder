@@ -1,8 +1,16 @@
 import { LucideIcon } from "lucide-react"
 
-export type MenuOption = {
+type Base = {
     title: string
     icon: LucideIcon
-    href: string
-    action?: () => void
 }
+
+export type MenuOption = Base & (
+    | {
+        role: "link"
+        href: string
+    } | {
+        role: "button"
+        actionKey: string
+    }
+)
