@@ -1,4 +1,4 @@
-import { Projects } from "@/features/workspace/projects"
+import { Projects } from "@/features/projects/components/projects"
 
 export default async function Page () {
     return (

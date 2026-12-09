@@ -21,6 +21,7 @@ from src.repositories.project_repository import ProjectRepository
 from src.schemas.message import MessageResponse
 
 from src.domain.exceptions.form import FormAccessDenied, FormNotFound
+from src.domain.exceptions.project import ProjectAccessDenied
 
 router = APIRouter(prefix="/forms", tags=["Forms"])
 
@@ -60,6 +61,14 @@ def get_form(
             detail={
                 "code": "FORM_NOT_FOUND",
                 "message": "Form not found"
+            }
+        )
+    except ProjectAccessDenied:
+        raise HTTPException(
+            status_code=403,
+            detail={
+                "code": "FORM_UNAUTHORIZED",
+                "message": "Unauthorized"
             }
         )
     except FormAccessDenied:

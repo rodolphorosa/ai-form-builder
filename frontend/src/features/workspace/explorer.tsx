@@ -1,5 +1,5 @@
 import { Sidebar } from "./sidebar"
-import { Projects } from "./projects"
+import { Projects } from "../projects/components/projects"
 
 interface ExplorerProps {
 

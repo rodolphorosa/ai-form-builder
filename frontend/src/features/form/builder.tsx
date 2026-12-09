@@ -17,7 +17,7 @@ import { useAutosave } from "@/hooks/use-autosave"
 import { UpdateFormRequest } from "@/api/types"
 import { useRouter } from "@/i18n/navigation"
 import { ApiError } from "@/api/client"
-import { FormAccessDenied } from "./form-access-denied"
+import { FormAccessDenied } from "../forms/components/form-access-denied"
 import { Form, FormSchema, Item, Path } from "@/features/forms/types/form"
 import { Header } from "./header"
 import { Chat } from "../chat/chat"
@@ -58,7 +58,6 @@ export const Builder = ({}: BuilderProps) => {
             setCommittedForm(response.data)
             setWorkingForm(response.data)
         } catch (error) {
-
             if (error instanceof ApiError) {
                 if (error.code === "FORM_UNAUTHORIZED") {
                     setAccessDenied(true)

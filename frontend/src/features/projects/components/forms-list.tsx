@@ -21,6 +21,7 @@ import {
     Rows3Icon,
     ChevronDown,
 } from "lucide-react"
+import { FormsTable } from "./forms-table"
 
 interface Props {
     projectId: string
@@ -116,9 +117,7 @@ export function FormsList({ projectId }: Props) {
                 </TabsContent>
 
                 <TabsContent value="list">
-                    <div>
-                        Lista de formulários
-                    </div>
+                    <FormsTable projectId={projectId} sortBy={sortBy} />
                 </TabsContent>
             </div>
         </Tabs>

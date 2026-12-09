@@ -314,6 +314,9 @@ class FormService:
 
         project = project_reposity.get_by_id(form.project_id, user_id=user.id)
 
+        if not project:
+            raise ProjectAccessDenied()
+
         if user.id != project.user_id:
             raise FormAccessDenied()
 
