@@ -43,6 +43,20 @@ def get_archived(
     }
 
 
+@router.get('/deleted')
+def get_deleted(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    service = ProjectService(db)
+
+    result = service.get_deleted(user=current_user)
+
+    return {
+        "data": [ProjectResponse.from_model(project, count) for project, count in result]
+    }
+
+
 @router.get('/{id}')
 def get_project(
     id: UUID,

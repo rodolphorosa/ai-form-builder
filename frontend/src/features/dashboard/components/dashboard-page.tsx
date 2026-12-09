@@ -3,7 +3,7 @@ import {CreateBlankForm} from "@/features/forms/components/create-blank-form";
 import {CreateFromImage} from "@/features/forms/components/create-from-image";
 import {CreateFromJson} from "@/features/forms/components/create-from-json";
 import { CreateWithAi } from "@/features/forms/components/create-with-ai";
-import { Astroid } from "lucide-react";
+import { Astroid, AstroidIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { RecentForms } from "./recent-forms";
 import { RecentProjects } from "./recent-projects";
@@ -38,9 +38,7 @@ export function DashboardPage() {
                             items-center
                         "
                     >
-                        <Astroid 
-                            className="text-indigo-600 fill-indigo-600/10" 
-                        />
+                        <AstroidIcon />
                         {i18nWorkspace("create today")}
                     </span>
                     <span className="text-lg">

@@ -18,7 +18,7 @@ export function SettingsPage() {
                 overflow-y-auto
                 p-4 sm:p-6 lg:p-8
             ">
-                <div className="flex flex-col gap-2 border-b pb-4">
+                <div className="flex flex-col gap-1 border-b pb-4">
                     <span className="text-xl font-semibold">
                         {i18nSidebar("settings")}
                     </span>

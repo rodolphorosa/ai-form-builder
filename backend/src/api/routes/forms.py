@@ -45,6 +45,18 @@ def get_archived(
     return { "data": [FormResponse.from_model(form=form, project_name=project_name) for form, project_name in forms] }
 
 
+@router.get('/deleted')
+def get_deleted(
+    current_user: User = Depends(get_current_user),
+    db: Session = Depends(get_db)
+):
+    service = FormService(db)
+
+    forms = service.get_deleted(user=current_user)
+
+    return { "data": [FormResponse.from_model(form=form, project_name=project_name) for form, project_name in forms] }
+
+
 @router.get('/{id}')
 def get_form(
     id: UUID, 

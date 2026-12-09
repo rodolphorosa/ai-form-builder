@@ -6,6 +6,8 @@ import { useUpdateProject } from "../hooks/use-update-project"
 import { ProjectDropdown } from "./project-dropdown-menu"
 import { toast } from "sonner"
 import { cn } from "@/lib/utils"
+import { PageHeader } from "@/features/common/page-header"
+import { PageTitle } from "@/features/common/page-title"
 
 interface Props {
     id: string
@@ -30,28 +32,42 @@ export function ProjectHeader({ id }: Props) {
     }
     
     return (
-        <div className="flex flex-col gap-4 border-b pb-4">
-            <div className="flex flex-row justify-between align-top">
-                <div className="flex flex-col gap-2">
-                    <span className="text-xl font-semibold">
-                        {project.name}
-                    </span>
-                    <span className={cn(
-                        "font-medium text-muted-foreground",
-                        !project.description && "invisible"
-                    )}>
-                        {project.description || "Project description"}
-                    </span>
-                </div>
-                <ProjectDropdown 
-                    project={project}
-                    onPin={() => handleUpdate({ "pinned": true })}
-                    onUnpin={() => handleUpdate({ "pinned": false })}
-                    onArchive={() => handleUpdate({ "archived": true })}
-                    onDelete={() => handleUpdate({ "deleted": true })}
-                    variant="secondary"
-                />
-            </div>
-        </div>
+        // <div className="flex flex-col gap-4 border-b pb-4">
+        //     <div className="flex flex-row justify-between align-top">
+        //         <div className="flex flex-col gap-2">
+        //             <span className="text-xl font-semibold">
+        //                 {project.name}
+        //             </span>
+        //             <span className={cn(
+        //                 "font-medium text-muted-foreground",
+        //                 !project.description && "invisible"
+        //             )}>
+        //                 {project.description || "Project description"}
+        //             </span>
+        //         </div>
+        //         <ProjectDropdown 
+        //             project={project}
+        //             onPin={() => handleUpdate({ "pinned": true })}
+        //             onUnpin={() => handleUpdate({ "pinned": false })}
+        //             onArchive={() => handleUpdate({ "archived": true })}
+        //             onDelete={() => handleUpdate({ "deleted": true })}
+        //             variant="secondary"
+        //         />
+        //     </div>
+        // </div>
+        <PageHeader>
+            <PageTitle 
+                title={project.name}
+                description={project.description}
+            />
+            <ProjectDropdown 
+                project={project}
+                onPin={() => handleUpdate({ "pinned": true })}
+                onUnpin={() => handleUpdate({ "pinned": false })}
+                onArchive={() => handleUpdate({ "archived": true })}
+                onDelete={() => handleUpdate({ "deleted": true })}
+                variant="secondary"
+            />
+        </PageHeader>
     )
 }

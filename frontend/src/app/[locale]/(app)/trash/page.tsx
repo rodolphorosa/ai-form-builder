@@ -1,7 +1,7 @@
-import Trash from "@/features/workspace/trash";
+import { TrashPage } from "@/features/trash/components/trash-page"
 
 export default async function Page () {
     return (
-        <Trash />
+        <TrashPage />
     )
 }

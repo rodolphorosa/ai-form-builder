@@ -31,6 +31,8 @@ import { AppContentWrapper } from "../../common/app-content-wrapper"
 import { ProjectCard } from "@/features/projects/components/project-card"
 import { useProjects } from "../hooks/use-projects"
 import { ProjectsTable } from "./projects-table"
+import { PageHeader } from "@/features/common/page-header"
+import { PageTitle } from "@/features/common/page-title"
 
 const sortOptions = [
     { value: "name", label: "Nome" },
@@ -56,16 +58,11 @@ export function Projects() {
     return (
         <AppContentWrapper>
             <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-                <div className="flex flex-col gap-4 border-b pb-5 sm:flex-row sm:items-center sm:justify-between">
-                    <div className="flex flex-col gap-1">
-                        <h1 className="text-xl font-semibold">
-                            {i18nCommon("projects")}
-                        </h1>
-
-                        <p className="font-medium text-muted-foreground">
-                            Organize e gerencie seus projetos.
-                        </p>
-                    </div>
+                <PageHeader>
+                    <PageTitle 
+                        title={i18nCommon("projects")}
+                        description="Organize e gerencie seus projetos."
+                    />
 
                     <Button
                         variant="outline"
@@ -74,7 +71,7 @@ export function Projects() {
                         <FolderPlusIcon />
                         {i18nForms("new project")}
                     </Button>
-                </div>
+                </PageHeader>
                 <Tabs defaultValue="grid">
                     <div className="flex flex-col gap-4">
                         <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">

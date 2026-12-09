@@ -52,18 +52,18 @@ class FormRepository:
         return forms
     
 
-    def get_deleted(self, user_id: UUID) -> list[Form]:
+    def get_deleted(self, user_id: UUID) -> list[tuple[Form, str]]:
         stmt = (
-            select(Form)
+            select(Form, Project.name)
             .join(Project, Form.project_id == Project.id)
             .where(Project.user_id == user_id)
             .where(Form.is_deleted == True)
+            .order_by(Form.updated_at.desc())
         )
 
         result = self.db.execute(stmt)
-        forms = result.scalars().all()
 
-        return forms
+        return result.all()
     
     
     def get_by_id(self, id: UUID) -> Form:

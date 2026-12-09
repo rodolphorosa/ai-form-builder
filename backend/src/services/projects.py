@@ -54,6 +54,11 @@ class ProjectService:
         return repository.get_archived(user_id=user.id)
 
 
+    def get_deleted(self, user: User):
+        repository = ProjectRepository(self.db)
+        return repository.get_deleted(user_id=user.id)
+
+
     def update(self, id: UUID, user: User, request: UpdateProjectRequest):
         repository = ProjectRepository(self.db)
         project = repository.get_by_id(id, user.id)

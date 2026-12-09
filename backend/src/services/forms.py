@@ -303,6 +303,12 @@ class FormService:
         return repository.get_archived(user_id=user.id)
 
 
+    def get_deleted(self, user: User):
+        repository = FormRepository(self.db)
+
+        return repository.get_deleted(user_id=user.id)
+
+
     def get_form(self, user: User, id: UUID):
         form_repository = FormRepository(self.db)
         project_reposity = ProjectRepository(self.db)

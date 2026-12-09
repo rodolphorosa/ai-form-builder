@@ -1,6 +1,6 @@
 import { ApiResponse, UpdateProjectRequest } from "../../../api/types"
 import { ApiClient } from "../../../api/client"
-import { Project } from "@/features/forms/types/form"
+import { Project } from "../types/project"
 
 const api = new ApiClient()
 
@@ -15,6 +15,10 @@ export const projectService = {
 
     getArchived(): Promise<ApiResponse<Project[]>> {
         return api.get<ApiResponse<Project[]>>("/projects/archived")
+    },
+
+    getDeleted(): Promise<ApiResponse<Project[]>> {
+        return api.get<ApiResponse<Project[]>>("/projects/deleted")
     },
 
     create(name: string, description: string | null): Promise<ApiResponse<Project>> {

@@ -101,12 +101,26 @@ class ProjectRepository:
         return result.all()
     
 
-    def get_deleted(self) -> list[Project]:
-        return (
-            self.db.query(Project)
-            .filter(Project.is_deleted == True)
-            .all()
+    def get_deleted(self, user_id: UUID) -> list[tuple[Project, int]]:
+        stmt = (
+            select(
+                Project,
+                func.count(Form.id).label("form_count")
+            )
+            .outerjoin(
+                Form,
+                (Form.project_id == Project.id) &
+                (Form.is_deleted == False)
+            )
+            .where(Project.user_id == user_id)
+            .where(Project.is_deleted == True)
+            .group_by(Project.id)
+            .order_by(Project.updated_at.desc())
         )
+
+        result = self.db.execute(stmt)
+
+        return result.all()
     
     def get_by_id(self, id: UUID, user_id: UUID) -> Project | None:
         return (

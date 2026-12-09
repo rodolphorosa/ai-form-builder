@@ -18,12 +18,15 @@ import {
     InputGroupInput
 } from "@/components/ui/input-group"
 
-import { AppContentWrapper } from "../common/app-content-wrapper"
-import ArchivedProjects from "../projects/components/archived-projects"
+import { AppContentWrapper } from "../../common/app-content-wrapper"
+import ArchivedProjects from "../../projects/components/archived-projects"
 
 import { useProjects } from "@/features/projects/hooks/use-projects"
 import { useForms } from "@/features/forms/hooks/use-forms"
-import ArchivedForms from "../forms/components/archived-forms"
+import ArchivedForms from "../../forms/components/archived-forms"
+import { PageHeader } from "../../common/page-header"
+import { PageTitle } from "../../common/page-title"
+import { AppContent } from "../../common/app-content"
 
 type ViewMode = "grid" | "list"
 
@@ -55,20 +58,14 @@ export function Archived() {
 
     return (
         <AppContentWrapper>
-            <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-8 sm:px-6 lg:px-8">
-                {/* Header */}
-                <div className="flex flex-col gap-4 border-b pb-5">
-                    <div className="flex flex-col gap-1">
-                        <h1 className="text-xl font-semibold">
-                            {i18nCommon("archived")}
-                        </h1>
-                        <p className="font-medium text-muted-foreground">
-                            Gerencie seus projetos e formulários arquivados.
-                        </p>
-                    </div>
-                </div>
-
-                {/* Categories and toolbar */}
+            <AppContent>
+                <PageHeader>
+                    <PageTitle 
+                        title={i18nCommon("archived")}
+                        description="Gerencie seus projetos e formulários arquivados."
+                    />
+                </PageHeader>
+                
                 <Tabs defaultValue="projects" className="w-full">
                     <div className="flex flex-col gap-4">
                         <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
@@ -129,7 +126,7 @@ export function Archived() {
                         </TabsContent>
                     </div>
                 </Tabs>
-            </div>
+            </AppContent>
         </AppContentWrapper>
     )
 }
